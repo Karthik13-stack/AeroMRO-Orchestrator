@@ -19,6 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 REPO = "https://github.com/Karthik13-stack/AeroMRO-Orchestrator"
 VIDEO = REPO + "/raw/main/docs/demo/AeroMRO-demo.mp4"
 LIVE = "https://aeromro-orchestrator.onrender.com"
+DRIVE = "https://drive.google.com/drive/folders/1nn0vquRQNaLp_zJUSFR84CTUSpt5r0A6"
 OUT = ROOT / "docs" / "AeroMRO_Project_Document.pdf"
 
 
@@ -154,7 +155,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--live-url", default=LIVE)
     ap.add_argument("--video-url", default=VIDEO)
-    ap.add_argument("--drive-url")
+    ap.add_argument("--drive-url", default=DRIVE)
     a = ap.parse_args()
     with tempfile.TemporaryDirectory() as tmp:
         page_file = Path(tmp) / "doc.html"
