@@ -1,0 +1,12 @@
+# Render blueprint: dashboard -> New -> Blueprint -> pick this repository.
+services:
+  - type: web
+    name: aeromro-orchestrator
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: SIM_FLIGHT_INTERVAL_S
+        value: "1.0"
+      - key: REFINE_STEPS
+        value: "20"

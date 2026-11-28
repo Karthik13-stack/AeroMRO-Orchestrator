@@ -1,0 +1,17 @@
+**/node_modules
+**/__pycache__
+**/.env
+.env.*
+.git
+.venv
+data
+data-old-*
+backups
+docs
+tests
+backend/tests
+backend/data
+frontend/dist
+frontend/public/media
+frontend/test-results
+*.log

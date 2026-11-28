@@ -1,0 +1,115 @@
+1
+00:00:00,300 --> 00:00:02,349
+This is AeroMRO Orchestrator.
+
+2
+00:00:02,349 --> 00:00:10,546
+It turns an unusual sensor reading into a cited, planned, draft work package, and then waits for a licensed engineer to sign it.
+
+3
+00:00:10,546 --> 00:00:16,054
+All data in this demonstration is synthetic, and the software is not flight certified.
+
+4
+00:00:17,042 --> 00:00:19,993
+The story page is connected to the live backend.
+
+5
+00:00:19,993 --> 00:00:25,095
+Every sensor streams, and the wing spar strain is plotted against its normal level.
+
+6
+00:00:25,095 --> 00:00:28,353
+Pressing show a fault replays an isolated simulation.
+
+7
+00:00:28,353 --> 00:00:34,132
+The strain climbs, the detector flags it, and the left wing is marked on the 3D aircraft.
+
+8
+00:00:35,079 --> 00:00:41,880
+Next, a physics informed digital twin projects the crack forward and estimates the remaining useful life.
+
+9
+00:00:41,880 --> 00:00:45,701
+A retrieval agent attaches a manual citation to every task.
+
+10
+00:00:45,701 --> 00:00:50,235
+A logistics agent checks parts, tooling, the hangar slot and the crew.
+
+11
+00:00:50,235 --> 00:00:53,214
+Each claim is then checked against its source.
+
+12
+00:00:54,154 --> 00:00:56,067
+Nothing is issued on its own.
+
+13
+00:00:56,067 --> 00:00:59,432
+On this page the signature is only a demonstration.
+
+14
+00:00:59,432 --> 00:01:04,974
+Real work tickets are created in the operations console, after a verified signature.
+
+15
+00:01:05,961 --> 00:01:07,205
+This is the console.
+
+16
+00:01:07,205 --> 00:01:09,694
+Let us inject a fault into aircraft two.
+
+17
+00:01:09,694 --> 00:01:11,249
+The readings update live.
+
+18
+00:01:11,249 --> 00:01:19,835
+The detector compares each flight with that aircraft's own baseline, the sensor turns amber and then red, and a draft proposal is created.
+
+19
+00:01:28,174 --> 00:01:40,411
+The engineer opens the proposal and inspects all five kinds of evidence: the anomaly, the digital twin, the regulatory citations, the logistics plan, and the recorded reasoning steps.
+
+20
+00:01:50,427 --> 00:01:53,731
+The signature covers the exact fingerprint of the proposal.
+
+21
+00:01:53,731 --> 00:01:59,947
+With an enrolled key, a certifying engineer signs and approves, and the ticket service creates the work ticket.
+
+22
+00:02:00,915 --> 00:02:05,812
+Every step is written to a hash chained audit log, so later changes are visible.
+
+23
+00:02:05,812 --> 00:02:11,689
+The key performance figures are illustrative estimates, driven by assumptions that you can edit.
+
+24
+00:02:12,636 --> 00:02:15,512
+An interactive guide teaches the whole system.
+
+25
+00:02:15,512 --> 00:02:21,078
+Here the real pipeline runs on temporary data, step by step, without creating any ticket.
+
+26
+00:02:21,078 --> 00:02:24,768
+You can also try the detector, and see why signing matters.
+
+27
+00:02:38,981 --> 00:02:42,212
+AeroMRO Orchestrator keeps the human in charge.
+
+28
+00:02:42,212 --> 00:02:47,445
+The source code and the project document are available in the GitHub repository.
+
+29
+00:02:47,445 --> 00:02:48,931
+Thank you for watching.

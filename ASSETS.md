@@ -14,6 +14,10 @@ Sky: [Qwantani Sunset](https://polyhaven.com/a/qwantani_sunset_puresky) and [Qwa
 | Chakra Petch, Instrument Sans, JetBrains Mono | `@fontsource` packages, bundled | Respective font authors | SIL Open Font License 1.1 |
 | Screenshots in `docs/screens/` | Captured from this app by `scripts/story_e2e.py` and `scripts/ui_e2e.py` | Generated | Same as project |
 
+## Demonstration video
+
+`docs/demo/AeroMRO-demo.mp4` was recorded from this app by `scripts/demo_video.py`. Narration is computer-generated with [Piper](https://github.com/OHF-Voice/piper1-gpl) voice `en_US-ljspeech-high`, trained on the public-domain [LJ Speech](https://keithito.com/LJ-Speech-Dataset/) dataset.
+
 ## Design method credit
 
 The colour and interface clean-up followed [unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky ([@heydamir](https://x.com/heydamir)), licensed CC BY 4.0. Only its written guidance was used (commit `620163e`); none of its code or images ship with this project.

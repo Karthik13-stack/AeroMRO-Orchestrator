@@ -74,6 +74,19 @@
 | `scripts/ui_e2e.py` (console and guide) | passed |
 | `scripts/story_e2e.py` (story page, live and server stopped) | passed |
 
+## Earlier backend measurements (before the frontend integration; not re-run)
+
+Produced by `scripts/measure.py` and `scripts/mutation_check.py`, synthetic ground truth only.
+
+| Quantity | Result |
+|---|---|
+| Detector false alarms, nominal data (10 seeds x 260 flights, 1 % spikes, 3 % bad samples) | 0 in 156,000 windows |
+| Strain-fault detection (20 runs) | 20/20; first event within 7 flights (median 6); all five phases flagged within 9 |
+| Twin central estimate error vs truth (15 states) | max 2.0 %, mean 0.9 % (reduced-order model alone: max 17.9 %, mean 10.7 %) |
+| p05 coverage vs truth drawn from the prior | 92.5 % (111/120) without per-component refinement; 95.0 % (38/40) with it; target 95 % |
+| Retrieval recall@3 (9 labelled queries) | 1.0 for hybrid, keyword-only and vector-only; the query set is too easy to separate them |
+| Mutation checks | 26 of 26 deliberately broken safeguards caught |
+
 ## Known failures and limits
 
 * Still short of the integration brief: no landing gear in the model, tonemapped sky photographs rather than HDR lighting, glow sprites instead of post-processed bloom, no volumetric clouds or cloud shadows, no style brief photographs.

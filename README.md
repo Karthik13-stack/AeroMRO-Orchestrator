@@ -24,6 +24,14 @@ Two surfaces, one process: **`/`** is the scroll story (`frontend/index.html`: p
 
 **New here? Read [docs/USER_GUIDE.md](docs/USER_GUIDE.md), or run the app and open the interactive guide at `/console/learn`.**
 
+## Links
+
+| | |
+|---|---|
+| Project document (PDF) | [docs/AeroMRO_Project_Document.pdf](docs/AeroMRO_Project_Document.pdf) |
+| Demonstration video (narrated) | [docs/demo/AeroMRO-demo.mp4](https://github.com/Karthik13-stack/AeroMRO-Orchestrator/raw/main/docs/demo/AeroMRO-demo.mp4) |
+| Publishing the app | [docs/DEPLOY.md](docs/DEPLOY.md) |
+
 ## Quick start
 
 | | Windows 10/11 | Linux / macOS / Git Bash |
