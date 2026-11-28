@@ -8,5 +8,9 @@ services:
     envVars:
       - key: SIM_FLIGHT_INTERVAL_S
         value: "1.0"
+      # 0 = skip per-component fine-tuning: peak memory about 400 MB instead of 475 MB (free instances allow 512 MB).
+      # The conservative remaining-life bound then covers 92.5 % of synthetic cases instead of 95 %.
       - key: REFINE_STEPS
-        value: "20"
+        value: "0"
+      - key: MALLOC_ARENA_MAX
+        value: "2"

@@ -29,6 +29,7 @@ Two surfaces, one process: **`/`** is the scroll story (`frontend/index.html`: p
 | | |
 |---|---|
 | Project document (PDF) | [docs/AeroMRO_Project_Document.pdf](docs/AeroMRO_Project_Document.pdf) |
+| Live application | https://aeromro-orchestrator.onrender.com (free hosting: the first visit after a quiet period can take about a minute) |
 | Demonstration video (narrated) | [docs/demo/AeroMRO-demo.mp4](https://github.com/Karthik13-stack/AeroMRO-Orchestrator/raw/main/docs/demo/AeroMRO-demo.mp4) |
 | Publishing the app | [docs/DEPLOY.md](docs/DEPLOY.md) |
 

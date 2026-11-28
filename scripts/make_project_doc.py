@@ -18,6 +18,7 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parents[1]
 REPO = "https://github.com/Karthik13-stack/AeroMRO-Orchestrator"
 VIDEO = REPO + "/raw/main/docs/demo/AeroMRO-demo.mp4"
+LIVE = "https://aeromro-orchestrator.onrender.com"
 OUT = ROOT / "docs" / "AeroMRO_Project_Document.pdf"
 
 
@@ -39,7 +40,7 @@ def table(head: list[str], rows: list[list[str]]) -> str:
 
 def build(live: str | None, video: str, drive: str | None) -> str:
     links = [["Source code (GitHub)", link(REPO)], ["Demonstration video (narrated, 2 min 50 s)", link(video)],
-             ["Live application", link(live) if live else "Not published yet. Run locally (section 7) or follow " + link(REPO + "/blob/main/docs/DEPLOY.md")],
+             ["Live application", link(live) + "<br>Free hosting: the first visit after a quiet period can take about a minute. It is a shared demonstration without login." if live else "Not published yet. Run locally (section 7) or follow " + link(REPO + "/blob/main/docs/DEPLOY.md")],
              ["User guide", link(REPO + "/blob/main/docs/USER_GUIDE.md")]]
     if drive:
         links.append(["Shared folder", link(drive)])
@@ -103,7 +104,7 @@ pre{{background:#eef0f2;padding:8pt;font-size:9.5pt;white-space:pre-wrap}} .pair
     ["Backend", "Python 3.11, FastAPI, Uvicorn, WebSockets, SQLAlchemy, SQLite, LangGraph, PyTorch (CPU), NumPy, scikit-learn, cryptography"],
     ["Frontend", "Vite, React, TypeScript, Three.js, Plotly, WebGL shaders, WebCrypto"],
     ["Testing", "pytest, Vitest, Playwright, Lighthouse"],
-    ["Packaging", "Windows setup and run scripts; Dockerfile and hosting files (not yet built or deployed)"]])}
+    ["Packaging", "Windows setup and run scripts; Docker container, hosted on Render"]])}
 
 <h2>6. Testing and results</h2>
 <h3>Final check from a fresh copy (Windows 11, one machine)</h3>
@@ -132,6 +133,7 @@ run.bat</pre>
 <h2>8. Limitations and next steps</h2>
 <ul>
 <li>No user login; the browser signing key stands in for a hardware token. A public instance is a shared, open demonstration.</li>
+<li>The hosted copy runs on a small free server: it sleeps when unused, resets its data on restart, takes under a minute to run a simulation, and skips per-component refinement of the life estimate (92.5 % instead of 95 % coverage on synthetic data).</li>
 <li>Only the wing spar fitting has a physics model; other components use a fixed conservative rule.</li>
 <li>All data and documents are synthetic. Real use would need validation on real data, integration with approved sources, security review, certification and regulator acceptance.</li>
 <li>The 3D aircraft has no landing gear; the clouds below it are computer-drawn. A real phone, Safari and Firefox have not been tested.</li>
@@ -150,7 +152,7 @@ run.bat</pre>
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--live-url")
+    ap.add_argument("--live-url", default=LIVE)
     ap.add_argument("--video-url", default=VIDEO)
     ap.add_argument("--drive-url")
     a = ap.parse_args()

@@ -16,7 +16,7 @@ ENV PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 \
     FRONTEND_DIST=/app/frontend/dist WEIGHTS_DIR=/app/weights \
     DATABASE_URL=sqlite:////tmp/aeromro/app.db ERP_DATABASE_URL=sqlite:////tmp/aeromro/erp.db \
     CHECKPOINT_PATH=/tmp/aeromro/checkpoints.sqlite \
-    SIM_FLIGHT_INTERVAL_S=1.0 REFINE_STEPS=20
+    SIM_FLIGHT_INTERVAL_S=1.0 REFINE_STEPS=0 MALLOC_ARENA_MAX=2
 COPY backend/requirements.txt backend/requirements.txt
 RUN pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu \
  && pip install -r backend/requirements.txt

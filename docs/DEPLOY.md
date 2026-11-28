@@ -11,7 +11,7 @@ Story page, console, guide, API and live feed in one service.
 3. Wait for the build. It installs PyTorch and trains the model, so it takes several minutes.
 4. The service page shows the public address (`https://....onrender.com`). Open it and check `/api/health`.
 
-Limits to expect on a free instance: it sleeps when unused and the first visit afterwards can take about a minute; data resets on every restart; and memory is tight (the app peaked near 477 MB on Windows against a 512 MB allowance). If it is stopped for running out of memory, use a larger instance. Check Render's current plan terms before relying on them.
+Limits to expect on a free instance: it sleeps when unused and the first visit afterwards can take about a minute; data resets on every restart; and memory is limited to 512 MB (the app peaked near 400 MB on Windows with the hosted settings). If it is stopped for running out of memory, use a larger instance. Check Render's current plan terms before relying on them.
 
 ## Option B: story page only on Vercel
 
@@ -27,4 +27,6 @@ docker build -t aeromro .
 docker run --rm -p 8000:8000 aeromro
 ```
 
-The Docker image and both hosted options have not yet been built or deployed by the author of this document.
+The Render option is running at https://aeromro-orchestrator.onrender.com. The Vercel option has not been tried.
+
+On the hosted copy `REFINE_STEPS=0` (no per-component fine-tuning) keeps memory within the free allowance; the conservative remaining-life bound then covers 92.5 % of synthetic test cases instead of 95 %.
