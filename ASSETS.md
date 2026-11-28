@@ -1,5 +1,7 @@
 # Assets
 
+Project author: G Sai Mani Karthik
+
 > All data, regulations, manuals and parts shown in this project are **synthetic**. Not flight-certified; advisory only.
 
 **Shipped media:** one third-party 3D model and two third-party sky photographs (each in two sizes). No video.

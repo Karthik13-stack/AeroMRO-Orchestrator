@@ -1,5 +1,7 @@
 # AeroMRO user guide
 
+Author: G Sai Mani Karthik
+
 > All data, regulations, manuals, parts, prices and sensor values are **synthetic**. This software is **not flight-certified**. It is decision support: it must never be used to make a real airworthiness decision.
 
 ## 1. What AeroMRO does

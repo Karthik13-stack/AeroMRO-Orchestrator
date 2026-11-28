@@ -104,6 +104,7 @@ export default function LearnPage({ live }: { live: LiveState }) {
           <li>The demo has no user login, and the browser signing key stands in for a hardware token.</li>
           <li>Real use would need certification, validation on real data and review by qualified compliance staff.</li>
         </ul>
+        <p className="muted" style={{ marginTop: 12 }}>Project by G Sai Mani Karthik.</p>
       </section>
     </div>
   );

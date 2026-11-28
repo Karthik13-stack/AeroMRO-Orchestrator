@@ -1,5 +1,7 @@
 # AeroMRO-Orchestrator
 
+**Author: G Sai Mani Karthik**
+
 An **autonomous maintenance and airworthiness orchestration platform for aerospace, built as a decision-support system, not an autonomous maintainer.** Five agents turn a sensor anomaly into a cited, costed, *draft* work package. Only a certifying engineer's cryptographic signature, verified by a non-agent ticket service, can create a work ticket.
 
 > **WARNING: all data, regulations, manuals, part numbers and cost figures in this project are synthetic and invented for a demonstration.**

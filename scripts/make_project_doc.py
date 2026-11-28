@@ -66,7 +66,7 @@ pre{{background:#eef0f2;padding:8pt;font-size:9.5pt;white-space:pre-wrap}} .pair
 <p class="sub">From an aircraft sensor anomaly to a cited, planned, engineer-signed maintenance work ticket</p>
 {table(["Item", "Link"], links)}
 {figure("sky-d-000.png", "The story page: live telemetry strip, 3D aircraft and photographic sky", "hero")}
-<p>Prepared by: Karthik13-stack &nbsp;|&nbsp; {today}</p>
+<p>Prepared by: <strong>G Sai Mani Karthik</strong> &nbsp;|&nbsp; {today}</p>
 <p class="note"><strong>Demonstration only.</strong> All telemetry, manuals, regulations, part numbers, stock levels and cost figures are synthetic and invented. This software is not flight-certified and must not be used for any airworthiness decision.</p>
 </section>
 
