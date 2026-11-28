@@ -1,0 +1,34 @@
+{
+  "_notice": "SYNTHETIC resource catalogue: labour hours, certifications, parts, tooling and safety clearances per AMM task.",
+  "AMM-57-10-01": {
+    "hours": 8,
+    "certifications": ["NDT-EC-L2", "B1.1"],
+    "parts": [
+      {"part_number": "SEALANT-PR1422", "qty": 1, "description": "Structural sealant kit", "contingent": false},
+      {"part_number": "{component_pn}", "qty": 1, "description": "Contingency replacement fitting (if crack indication found)", "contingent": true}
+    ],
+    "tools": ["EC-PROBE-57", "RS-57-04", "JACK-WING-SET"],
+    "safety": ["Lock-out/tag-out of flight control hydraulics", "Wing jacking clearance and fall-protection zone", "Aircraft tagged out of service for the task duration"]
+  },
+  "AMM-57-10-03": {
+    "hours": 2,
+    "certifications": ["B1.1"],
+    "parts": [],
+    "tools": ["TORQ-WRENCH-50"],
+    "safety": ["Aircraft tagged out of service for the task duration"]
+  },
+  "AMM-29-11-05": {
+    "hours": 4,
+    "certifications": ["B1.1"],
+    "parts": [{"part_number": "HYD-FLT-210", "qty": 1, "description": "Hydraulic pressure filter", "contingent": false}],
+    "tools": ["HYD-TEST-RIG"],
+    "safety": ["Hydraulic system depressurised and tagged", "Fluid spill containment in place"]
+  },
+  "AMM-72-60-02": {
+    "hours": 3,
+    "certifications": ["B1.1"],
+    "parts": [{"part_number": "CHIP-KIT-72", "qty": 1, "description": "Chip detector kit", "contingent": false}],
+    "tools": ["BORESCOPE-A"],
+    "safety": ["Engine shut down and cooled", "Engine controls tagged out"]
+  }
+}

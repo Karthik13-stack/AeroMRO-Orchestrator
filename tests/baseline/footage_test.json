@@ -1,0 +1,118 @@
+{
+ "desktop_assets": {
+  "page_height_px": 14083,
+  "currentTime_per_5pct": [
+   0.0,
+   0.0,
+   0.07,
+   0.65,
+   1.13,
+   1.63,
+   2.13,
+   2.63,
+   3.12,
+   3.63,
+   4.12,
+   4.62,
+   5.12,
+   5.62,
+   6.11,
+   6.62,
+   7.3,
+   7.98,
+   7.98,
+   7.98,
+   7.98
+  ],
+  "monotonic": true,
+  "at_signoff": {
+   "currentTime": 7.98,
+   "duration": 8,
+   "gap_s": 0.02,
+   "tint": 0.55,
+   "desat": 0.5
+  },
+  "tint_0pct_vs_100pct": [
+   0,
+   0.55
+  ],
+  "runway_opacity_0_to_100": [
+   1,
+   0
+  ],
+  "takeoff_opacity_0_to_100": [
+   0,
+   1
+  ],
+  "grass_opacity_0_to_100": [
+   1,
+   0
+  ],
+  "haze2_opacity_0_to_100": [
+   0,
+   0.9
+  ],
+  "source_used": "takeoff-1080.mp4",
+  "media_requested": [
+   "runway-1080.mp4",
+   "takeoff-1080.mp4"
+  ],
+  "console_errors": [],
+  "failed_requests": []
+ },
+ "desktop_empty": {
+  "console_errors": [],
+  "failed_requests": [],
+  "loader_dock_visible": true,
+  "media_requested": []
+ },
+ "reduced_motion": {
+  "distinct_transform_states": 1,
+  "transforms": [
+   "none|none|none|none|none|none|none"
+  ],
+  "video_requests": [],
+  "vT_has_src": false,
+  "poster_requests": [
+   "runway-poster.webp",
+   "takeoff-end-poster.webp",
+   "takeoff-poster.webp"
+  ],
+  "takeoff_poster_opacity_0_to_100": [
+   0,
+   1
+  ],
+  "console_errors": [],
+  "failed_requests": []
+ },
+ "mobile_390x844": {
+  "video_requests": [
+   "runway-720.mp4",
+   "takeoff-720.mp4"
+  ],
+  "requested_1080": false,
+  "requested_720": true,
+  "horizontal_scroll": false,
+  "console_errors": [],
+  "failed_requests": []
+ },
+ "first_load_weight_bytes_incl_3s_after_load": {
+  "total": 2092613,
+  "by_file": {
+   "runway-1080.mp4": 1575147,
+   "takeoff-1080.mp4": 437155,
+   "": 45729,
+   "runway-poster.webp": 25300,
+   "takeoff-poster.webp": 9243,
+   "css2?family=Chakra+Petch:wght@500;700&family=Instrument+Sans:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap": 39,
+   "svg>": 0
+  }
+ },
+ "scroll_perf_desktop_headless": {
+  "frames": 161,
+  "median_ms": 16.7,
+  "p95_ms": 33.4,
+  "max_ms": 50,
+  "frames_over_50ms": 0
+ }
+}

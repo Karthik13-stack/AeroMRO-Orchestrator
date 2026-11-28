@@ -1,0 +1,14 @@
+d s1 takeoff currentTime 0.0
+d s2 takeoff currentTime 0.3
+d s3 takeoff currentTime 1.95
+d s4 takeoff currentTime 3.58
+d s5 takeoff currentTime 5.21
+d s6 takeoff currentTime 6.85
+d s7 takeoff currentTime 7.98
+d s8 takeoff currentTime 7.98
+d sim takeoff currentTime 7.98
+d cta takeoff currentTime 7.98
+m s1 takeoff currentTime 0.0
+m s3 takeoff currentTime 1.95
+m s7 takeoff currentTime 7.98
+console errors: []

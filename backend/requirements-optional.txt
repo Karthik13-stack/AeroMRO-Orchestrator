@@ -1,0 +1,6 @@
+# OPTIONAL extras. None of these are needed for the default offline demo, and none were exercised by the test-suite.
+aiokafka>=0.11            # KAFKA_BOOTSTRAP: Kafka/Redpanda streams
+psycopg[binary]>=3.2      # DATABASE_URL=postgresql+psycopg://...
+anthropic>=0.40           # ANTHROPIC_API_KEY: Claude for the agents' reasoning steps
+sentence-transformers>=3  # dense embeddings (falls back to TF-IDF when absent)
+playwright>=1.48          # scripts/ui_e2e.py (real-browser test); then: python -m playwright install chromium

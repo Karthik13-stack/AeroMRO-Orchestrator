@@ -1,0 +1,155 @@
+{
+  "_notice": "ALL CONTENT IS SYNTHETIC. These are invented manuals, intervals and directives for a software demonstration. Nothing here is real regulatory or maintenance data.",
+  "documents": [
+    {
+      "doc_id": "AMM-57-10-01", "revision": "A", "kind": "AMM",
+      "title": "Wing spar fitting - visual inspection (superseded)",
+      "component_types": ["WING_SPAR_FITTING"], "superseded_by": "AMM-57-10-01@B", "interval_cycles": null,
+      "effectivity": {"msn_ranges": [[1001, 1099]], "part_numbers": [], "mods_required": [], "mods_excluded": []},
+      "chunks": [
+        {"chunk_id": "AMM-57-10-01@A#1", "text": "SYNTHETIC. AMM 57-10-01 Rev A. Wing spar fitting inspection task: perform a general visual inspection of the left wing spar fitting for cracks, corrosion and fastener damage. Visual inspection only."}
+      ]
+    },
+    {
+      "doc_id": "AMM-57-10-01", "revision": "B", "kind": "AMM",
+      "title": "Wing spar fitting - dye penetrant inspection (superseded)",
+      "component_types": ["WING_SPAR_FITTING"], "superseded_by": "AMM-57-10-01@C", "interval_cycles": null,
+      "effectivity": {"msn_ranges": [[1001, 1099]], "part_numbers": [], "mods_required": [], "mods_excluded": []},
+      "chunks": [
+        {"chunk_id": "AMM-57-10-01@B#1", "text": "SYNTHETIC. AMM 57-10-01 Rev B. Wing spar fitting inspection task: apply dye penetrant to the wing spar fitting surfaces and inspect for crack indications after the dwell time."}
+      ]
+    },
+    {
+      "doc_id": "AMM-57-10-01", "revision": "C", "kind": "AMM",
+      "title": "Wing spar fitting - eddy current inspection",
+      "component_types": ["WING_SPAR_FITTING"], "superseded_by": null, "interval_cycles": null,
+      "effectivity": {"msn_ranges": [[1001, 1099]], "part_numbers": [], "mods_required": [], "mods_excluded": []},
+      "chunks": [
+        {"chunk_id": "AMM-57-10-01@C#1", "text": "SYNTHETIC. AMM 57-10-01 Rev C (current). Wing spar fitting inspection procedure: perform a detailed eddy current inspection of the wing spar fitting bolt holes using probe EC-PROBE-57 and reference standard RS-57-04. Requires NDT eddy current level 2 certification. Wing jacked per JACK-WING-SET. Lock-out tag-out of flight control hydraulics required."},
+        {"chunk_id": "AMM-57-10-01@C#2", "text": "SYNTHETIC. AMM 57-10-01 Rev C acceptance criteria: any crack indication longer than 0.5 mm at the wing spar fitting bolt hole is rejectable. Replace the fitting with part number SPAR-FIT-7001 or SPAR-FIT-7002 as effective and apply sealant after installation."}
+      ]
+    },
+    {
+      "doc_id": "MPD-57-10-01", "revision": "A", "kind": "MPD",
+      "title": "Wing spar fitting - maintenance planning interval (superseded)",
+      "component_types": ["WING_SPAR_FITTING"], "superseded_by": "MPD-57-10-01@B", "interval_cycles": 9000,
+      "effectivity": {"msn_ranges": [[1001, 1099]], "part_numbers": [], "mods_required": [], "mods_excluded": []},
+      "chunks": [
+        {"chunk_id": "MPD-57-10-01@A#1", "text": "SYNTHETIC. MPD 57-10-01 Rev A. Wing spar fitting structural inspection interval 9000 flight cycles (FC). Superseded."}
+      ]
+    },
+    {
+      "doc_id": "MPD-57-10-01", "revision": "B", "kind": "MPD",
+      "title": "Wing spar fitting - maintenance planning interval",
+      "component_types": ["WING_SPAR_FITTING"], "superseded_by": null, "interval_cycles": 6000,
+      "effectivity": {"msn_ranges": [[1001, 1099]], "part_numbers": [], "mods_required": [], "mods_excluded": ["MOD-5521"]},
+      "chunks": [
+        {"chunk_id": "MPD-57-10-01@B#1", "text": "SYNTHETIC. MPD 57-10-01 Rev B. Wing spar fitting structural inspection interval 6000 flight cycles (FC) repeat. Applies to aircraft without the reinforced fitting modification MOD-5521."},
+        {"chunk_id": "MPD-57-10-01@B#2", "text": "SYNTHETIC. MPD 57-10-01 Rev B threshold: first wing spar fitting inspection at 12000 flight cycles threshold, then repeat at the 6000 FC inspection interval."}
+      ]
+    },
+    {
+      "doc_id": "MPD-57-10-02", "revision": "A", "kind": "MPD",
+      "title": "Reinforced wing spar fitting (MOD-5521) - interval",
+      "component_types": ["WING_SPAR_FITTING"], "superseded_by": null, "interval_cycles": 12000,
+      "effectivity": {"msn_ranges": [[1001, 1099]], "part_numbers": ["SPAR-FIT-7001"], "mods_required": ["MOD-5521"], "mods_excluded": []},
+      "chunks": [
+        {"chunk_id": "MPD-57-10-02@A#1", "text": "SYNTHETIC. MPD 57-10-02 Rev A. Reinforced wing spar fitting embodying MOD-5521, part number SPAR-FIT-7001: structural inspection interval 12000 flight cycles (FC)."}
+      ]
+    },
+    {
+      "doc_id": "AD-2025-11-03", "revision": "orig", "kind": "AD",
+      "title": "Wing spar fitting cracking (superseded directive)",
+      "component_types": ["WING_SPAR_FITTING"], "superseded_by": "AD-2026-04-02@orig", "interval_cycles": null,
+      "effectivity": {"msn_ranges": [[1001, 1020]], "part_numbers": ["SPAR-FIT-7001"], "mods_required": [], "mods_excluded": []},
+      "chunks": [
+        {"chunk_id": "AD-2025-11-03@orig#1", "text": "SYNTHETIC. Airworthiness directive AD 2025-11-03: wing spar fitting cracking. Inspect the wing spar fitting within 1000 flight cycles. Superseded by AD 2026-04-02."}
+      ]
+    },
+    {
+      "doc_id": "AD-2026-04-02", "revision": "orig", "kind": "AD",
+      "title": "Wing spar fitting cracking - airworthiness directive",
+      "component_types": ["WING_SPAR_FITTING"], "superseded_by": null, "interval_cycles": 500,
+      "effectivity": {"msn_ranges": [[1001, 1020]], "part_numbers": ["SPAR-FIT-7001"], "mods_required": [], "mods_excluded": ["MOD-5521"]},
+      "chunks": [
+        {"chunk_id": "AD-2026-04-02@orig#1", "text": "SYNTHETIC. Airworthiness directive AD 2026-04-02 compliance requirement: wing spar fitting part number SPAR-FIT-7001 on MSN 1001 through 1020 without MOD-5521 shall be inspected for fatigue cracking by eddy current. Mandatory directive."},
+        {"chunk_id": "AD-2026-04-02@orig#2", "text": "SYNTHETIC. AD 2026-04-02 compliance time: perform the wing spar fitting inspection within 500 flight cycles after a structural strain advisory is recorded, and repeat per MPD 57-10-01."}
+      ]
+    },
+    {
+      "doc_id": "AMM-57-10-03", "revision": "A", "kind": "AMM",
+      "title": "Wing spar fitting SPAR-FIT-7002 - bolt torque check",
+      "component_types": ["WING_SPAR_FITTING"], "superseded_by": null, "interval_cycles": null,
+      "effectivity": {"msn_ranges": [[1001, 1099]], "part_numbers": ["SPAR-FIT-7002"], "mods_required": [], "mods_excluded": []},
+      "chunks": [
+        {"chunk_id": "AMM-57-10-03@A#1", "text": "SYNTHETIC. AMM 57-10-03 Rev A. Wing spar fitting part number SPAR-FIT-7002 bolt torque check: verify fitting bolt torque with torque wrench TORQ-WRENCH-50 after any strain advisory."}
+      ]
+    },
+    {
+      "doc_id": "AMM-29-11-05", "revision": "A", "kind": "AMM",
+      "title": "Hydraulic pump - pressure test (superseded)",
+      "component_types": ["HYDRAULIC_PUMP"], "superseded_by": "AMM-29-11-05@B", "interval_cycles": null,
+      "effectivity": {"msn_ranges": [[1001, 1099]], "part_numbers": ["HYD-PMP-3100"], "mods_required": [], "mods_excluded": []},
+      "chunks": [
+        {"chunk_id": "AMM-29-11-05@A#1", "text": "SYNTHETIC. AMM 29-11-05 Rev A. Hydraulic pump output pressure test using a hand gauge. Superseded."}
+      ]
+    },
+    {
+      "doc_id": "AMM-29-11-05", "revision": "B", "kind": "AMM",
+      "title": "Hydraulic pump - pressure test and filter replacement",
+      "component_types": ["HYDRAULIC_PUMP"], "superseded_by": null, "interval_cycles": null,
+      "effectivity": {"msn_ranges": [[1001, 1099]], "part_numbers": ["HYD-PMP-3100"], "mods_required": [], "mods_excluded": []},
+      "chunks": [
+        {"chunk_id": "AMM-29-11-05@B#1", "text": "SYNTHETIC. AMM 29-11-05 Rev B. Hydraulic pump pressure drift check: connect HYD-TEST-RIG, verify hydraulic pump output pressure and replace pressure filter HYD-FLT-210."}
+      ]
+    },
+    {
+      "doc_id": "MPD-29-11-01", "revision": "A", "kind": "MPD",
+      "title": "Hydraulic pump - maintenance planning interval",
+      "component_types": ["HYDRAULIC_PUMP"], "superseded_by": null, "interval_cycles": 8000,
+      "effectivity": {"msn_ranges": [[1001, 1099]], "part_numbers": ["HYD-PMP-3100"], "mods_required": [], "mods_excluded": []},
+      "chunks": [
+        {"chunk_id": "MPD-29-11-01@A#1", "text": "SYNTHETIC. MPD 29-11-01 Rev A. Hydraulic pump functional check interval 8000 flight cycles."}
+      ]
+    },
+    {
+      "doc_id": "AD-2026-02-09", "revision": "orig", "kind": "AD",
+      "title": "Hydraulic pump pressure loss - airworthiness directive",
+      "component_types": ["HYDRAULIC_PUMP"], "superseded_by": null, "interval_cycles": 300,
+      "effectivity": {"msn_ranges": [[1050, 1099]], "part_numbers": ["HYD-PMP-3100"], "mods_required": [], "mods_excluded": []},
+      "chunks": [
+        {"chunk_id": "AD-2026-02-09@orig#1", "text": "SYNTHETIC. Airworthiness directive AD 2026-02-09 compliance requirement: hydraulic pump part number HYD-PMP-3100 on MSN 1050 through 1099 shall be checked for pressure loss. Mandatory directive."}
+      ]
+    },
+    {
+      "doc_id": "AMM-72-60-02", "revision": "A", "kind": "AMM",
+      "title": "Engine accessory gearbox - chip detector inspection",
+      "component_types": ["GEARBOX"], "superseded_by": null, "interval_cycles": null,
+      "effectivity": {"msn_ranges": [[1001, 1099]], "part_numbers": ["GBX-ACC-900"], "mods_required": [], "mods_excluded": []},
+      "chunks": [
+        {"chunk_id": "AMM-72-60-02@A#1", "text": "SYNTHETIC. AMM 72-60-02 Rev A. Engine accessory gearbox GBX-ACC-900 magnetic chip detector inspection: remove the chip detector and inspect for metallic debris using BORESCOPE-A."},
+        {"chunk_id": "AMM-72-60-02@A#2", "text": "SYNTHETIC. AMM 72-60-02 Rev A gearbox vibration follow-up: if gearbox vibration advisory persists, borescope the gearbox gear train and replace the chip detector kit."}
+      ]
+    },
+    {
+      "doc_id": "MPD-72-60-01", "revision": "A", "kind": "MPD",
+      "title": "Engine accessory gearbox - maintenance planning interval",
+      "component_types": ["GEARBOX"], "superseded_by": null, "interval_cycles": 5000,
+      "effectivity": {"msn_ranges": [[1001, 1099]], "part_numbers": ["GBX-ACC-900"], "mods_required": [], "mods_excluded": []},
+      "chunks": [
+        {"chunk_id": "MPD-72-60-01@A#1", "text": "SYNTHETIC. MPD 72-60-01 Rev A. Engine accessory gearbox vibration survey inspection interval 5000 flight cycles."},
+        {"chunk_id": "MPD-72-60-01@A#2", "text": "SYNTHETIC. MPD 72-60-01 Rev A gearbox oil analysis interval 2500 flight cycles."}
+      ]
+    },
+    {
+      "doc_id": "AMM-32-40-01", "revision": "A", "kind": "AMM",
+      "title": "Main wheel brake - wear check (unrelated)",
+      "component_types": ["BRAKE"], "superseded_by": null, "interval_cycles": null,
+      "effectivity": {"msn_ranges": [[1001, 1099]], "part_numbers": [], "mods_required": [], "mods_excluded": []},
+      "chunks": [
+        {"chunk_id": "AMM-32-40-01@A#1", "text": "SYNTHETIC. AMM 32-40-01 Rev A. Main wheel brake wear pin check: measure the brake wear pin length and replace the brake pack if below limits."},
+        {"chunk_id": "AMM-32-40-01@A#2", "text": "SYNTHETIC. AMM 32-40-01 brake inspection interval note: check brake wear every 600 flight cycles. This task concerns the brake, not structure."}
+      ]
+    }
+  ]
+}

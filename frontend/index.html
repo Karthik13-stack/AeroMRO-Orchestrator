@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fault to signed ticket</title>
+<link rel="icon" href="data:,">
+<script type="module" src="/src/fonts.ts"></script>
+<script type="module" src="/src/airliner/boot.ts"></script>
+<style>
+:root{--navy:#101113;--deep:#19191b;--hl:#e4e4e7;--amber:#f2a93b;--ink:#ededed;--muted:#ababb1;--ok:#4cc38a;--bad:#ef6a6e;
+--glass:rgba(14,15,17,.68);--line:rgba(237,237,237,0.27);--s1:8px;--s2:16px;--s3:24px;--s4:48px;
+--display:"Chakra Petch",system-ui,sans-serif;--text:"Instrument Sans",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--navy);color:var(--ink);font:400 17px/1.55 var(--text);overflow-x:hidden}
+h1,h2,h3{font-family:var(--display);line-height:1.05;margin:0}
+h1{font-size:clamp(2.6rem,8vw,6rem);font-weight:700;letter-spacing:-.01em}
+h2{font-size:clamp(1.8rem,4.4vw,3rem);font-weight:700}
+p{margin:0}
+.mono{font-family:var(--mono)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--hl);outline-offset:3px}
+.skip{position:fixed;left:8px;top:-60px;background:var(--hl);color:#141415;padding:10px 14px;z-index:99;border-radius:4px}
+.skip:focus{top:8px}
+.sky,.night{position:fixed;inset:0;z-index:-2;pointer-events:none}
+.sky{background:linear-gradient(180deg,#1c2836 0%,#46586a 40%,#a49d93 70%,#dfba86 100%)}
+.night{z-index:-1;opacity:0;background:radial-gradient(1px 1px at 20% 30%,#fff8 50%,transparent),radial-gradient(1px 1px at 70% 15%,#fff8 50%,transparent),radial-gradient(1.5px 1.5px at 85% 60%,#fff6 50%,transparent),linear-gradient(180deg,#090a0d,#12151a);background-size:260px 260px,340px 340px,420px 420px,100% 100%}
+.bar{position:fixed;left:0;top:0;height:3px;background:var(--amber);width:0;z-index:30}
+nav{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:14px var(--s3);z-index:20}
+nav b{font-family:var(--display);letter-spacing:.04em}.navbtns{display:flex;gap:8px}.spark{margin-top:12px}.spark svg{display:block;width:100%;height:56px}.spark line{stroke:var(--muted);stroke-dasharray:3 4;opacity:.5}.spark polyline{fill:none;stroke:var(--ink);stroke-width:2;vector-effect:non-scaling-stroke}.spark.hot polyline{stroke:var(--amber)}.sparkrow{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:8px;font-size:.78rem;color:var(--muted)}.sparkrow .btn{flex:none;padding:8px 14px;font-size:.9rem}#sens li.hot{background:rgba(242,169,59,.14);box-shadow:inset 3px 0 0 var(--amber);padding-left:8px;padding-right:8px}#sparmark{position:fixed;left:0;top:0;z-index:5;pointer-events:none;display:none;will-change:transform}#sparmark i{position:absolute;left:-22px;top:-22px;width:44px;height:44px;border:2px solid var(--amber);border-radius:50%;animation:ring 1.4s ease-out infinite}#sparmark b{position:absolute;left:30px;top:-40px;white-space:nowrap;background:var(--amber);color:#141415;font:600 .75rem var(--mono);padding:4px 8px;border-radius:4px}#sparmark.off i{display:none}@keyframes ring{0%{transform:scale(.5);opacity:1}100%{transform:scale(1.5);opacity:0}}@media (max-width:768px){.spark svg{height:40px}}@media (prefers-reduced-motion:reduce){#sparmark i{animation:none}}.credit{position:absolute;left:0;right:0;bottom:52px;margin:0;padding:0 24px;text-align:center;font:400 .75rem var(--mono);color:var(--ink);text-shadow:0 1px 6px #000}.navbtns .btn{white-space:nowrap}@media (max-width:480px){.navbtns .btn{padding:10px 12px;font-size:.9rem}nav{padding-left:16px;padding-right:12px}nav b{font-size:.9rem}}
+.btn{font:600 1rem var(--text);border:1px solid var(--hl);background:var(--glass);color:var(--ink);padding:12px 20px;min-height:44px;border-radius:4px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;backdrop-filter:blur(8px)}
+.btn.pri{background:var(--ink);border-color:var(--ink);color:#141415}
+.btn:hover{filter:brightness(1.12)}
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:6px;backdrop-filter:blur(10px);padding:var(--s3)}
+section{position:relative}
+.wrap{max-width:1120px;margin:0 auto;padding:0 var(--s3)}
+.hero{height:100vh;min-height:620px;overflow:hidden;display:flex;align-items:flex-end}
+.layer{position:absolute;left:0;width:100%;will-change:transform}
+.layer svg{display:block;width:100%;height:auto}
+.hero .copy{position:relative;z-index:5;padding-bottom:12vh;max-width:620px}
+.hero .glass{margin-top:var(--s2)}
+.track{height:240vh}
+.stick{position:sticky;top:0;height:100vh;display:flex;align-items:center;padding:72px 0 56px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--s4);align-items:center;width:100%}
+.lead{color:var(--muted);margin-top:var(--s2);max-width:46ch}
+.tag{font:600 .8rem var(--mono);color:var(--hl)}
+/* telemetry */
+.plane{width:100%;max-height:60vh}
+.plane path,.plane polygon{fill:rgba(237,237,237,0.03);stroke:var(--hl);stroke-width:1.5}
+.hs{fill:var(--hl);transition:fill .3s}
+.hs.hot{fill:var(--amber);animation:pulse 1.2s infinite}
+@keyframes pulse{50%{opacity:.35}}
+.sens{list-style:none;margin:var(--s2) 0 0;padding:0;font:400 .95rem var(--mono)}
+.sens li{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(237,237,237,0.12)}
+.sens li.hot{color:var(--amber)}
+/* twin */
+.chart{width:100%}
+.chart text{font:400 12px var(--mono);fill:var(--muted)}
+.rul{font:600 clamp(2rem,5vw,3.4rem) var(--mono);color:var(--amber)}
+.key{display:flex;gap:var(--s2);flex-wrap:wrap;font:400 .85rem var(--mono);color:var(--muted);margin-top:var(--s2)}
+/* rows */
+.rows{display:grid;gap:12px}
+.row{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:14px 16px;border:1px solid var(--line);border-radius:6px;background:var(--glass);transition:opacity .4s,transform .4s,border-color .4s}
+.row small{font:400 .8rem var(--mono);color:var(--muted)}
+.cite{font:600 .8rem var(--mono);color:#141415;background:var(--hl);padding:3px 8px;border-radius:3px;white-space:nowrap;opacity:0;transition:opacity .3s}
+.row.on{border-color:var(--hl)}.row.on .cite{opacity:1}
+.draft{font:700 1.3rem var(--display);color:var(--amber);border:2px solid var(--amber);padding:4px 14px;border-radius:4px;display:inline-block;transform:rotate(-4deg);opacity:0;transition:opacity .3s}
+.draft.on{opacity:1}
+.claim .st{font:600 .85rem var(--mono)}
+.claim.ok .st{color:var(--ok)}
+.claim.bad{border-color:var(--bad)}.claim.bad .st{color:var(--bad)}
+.claim.gone{opacity:.28;text-decoration:line-through}
+.score{font:600 2rem var(--mono)}
+/* sign */
+.hud{display:grid;gap:var(--s2)}
+.ring{width:120px;height:120px}
+.hash{font:400 .85rem var(--mono);word-break:break-all;color:var(--hl);min-height:3.2em}
+.ticket{border:1px dashed var(--amber);padding:var(--s2);border-radius:6px;display:none}
+.ticket.on{display:block}
+/* impact */
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3);padding:var(--s4) 0}
+.kpi b{display:block;font:600 clamp(2.2rem,6vw,4rem) var(--mono);color:var(--ink)}
+.pad{padding:96px 0}
+.steps{list-style:none;margin:var(--s3) 0;padding:0;display:grid;gap:10px}
+.steps li{padding:12px 16px;border:1px solid rgba(237,237,237,0.15);border-radius:6px;font:400 .95rem var(--mono);color:var(--muted);transition:.3s}
+.steps li.on{color:var(--ink);border-color:var(--hl);background:rgba(237,237,237,0.048)}
+.badge{font:600 .8rem var(--mono);color:var(--amber);border:1px solid var(--amber);padding:2px 8px;border-radius:3px}
+.cta{text-align:center;padding:120px 0 160px}
+.cta .btn{margin:8px}
+.live{position:fixed;left:0;right:0;bottom:0;z-index:25;background:rgba(14,15,17,.88);border-top:1px solid var(--line);font:400 .78rem var(--mono);display:flex;gap:var(--s3);padding:8px var(--s3);padding-bottom:calc(8px + env(safe-area-inset-bottom,0px));overflow:hidden;white-space:nowrap}
+.live .ok{color:var(--ok)}
+@media (max-width:768px){
+.grid{grid-template-columns:1fr;gap:var(--s2)}
+.stick{padding-top:64px;align-items:flex-start;overflow:hidden}
+.plane{max-height:34vh}.kpis{grid-template-columns:1fr}
+.l2{display:none}.live span:nth-child(n+4){display:none}
+h1{font-size:2.6rem}
+}
+body.static .track{height:auto}body.static .stick{position:static;height:auto;padding:var(--s4) 0}
+@media (prefers-reduced-motion:reduce){.hs.hot{animation:none}*{transition:none!important}}
+.media{position:absolute;inset:0;background:linear-gradient(180deg,#1c2836,#46586a 45%,#a49d93 75%,#dfba86)}
+.media canvas,.media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.media video{opacity:0;transition:opacity .8s}.media video.ok{opacity:1}
+.vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,transparent 45%,rgba(14,15,17,.55)),linear-gradient(0deg,rgba(14,15,17,.7),transparent 45%)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:40;opacity:.05;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>")}
+.sky,.night{display:none}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:-2;display:block}
+.vig2{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 55% 45%,transparent 50%,rgba(14,15,17,.6))}
+.stage{min-height:46vh}
+.grid>div:first-child,#s8 .wrap,#sim .wrap{background:var(--glass);border:1px solid var(--line);border-radius:6px;padding:var(--s3);backdrop-filter:blur(10px)}
+#s8 .wrap,#sim .wrap{padding:var(--s4) var(--s3)}
+h1,.lead{text-shadow:0 2px 24px rgba(14,15,17,.55)}
+.ln{display:block;overflow:hidden;padding-bottom:.08em}.ln>span{display:block;transform:translateY(110%);animation:up 1.1s cubic-bezier(.2,.8,.2,1) .2s forwards}.ln:nth-child(2)>span{animation-delay:.4s}
+@keyframes up{to{transform:none}}
+.cue{margin-top:20px;font:600 .8rem var(--mono);display:flex;align-items:center;gap:12px;color:#fff}
+.cue i{width:1px;height:44px;background:linear-gradient(#fff,transparent);transform-origin:top;animation:cue 2s ease-in-out infinite}
+@keyframes cue{0%{transform:scaleY(0)}60%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+.ro{font-size:.8rem;color:var(--ink);text-shadow:0 1px 8px #000}
+.rail{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:22;display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.rail a{display:flex;align-items:center;gap:10px;text-decoration:none;min-height:22px;font:600 .75rem var(--mono)}
+.rail a::after{content:"";width:9px;height:9px;border-radius:50%;border:1.5px solid var(--hl);background:rgba(14,15,17,.7);transition:.3s}
+.rail a span{opacity:0;transform:translateX(6px);transition:.3s;background:var(--glass);padding:2px 8px;border-radius:3px}
+.rail a.on::after{background:var(--amber);border-color:var(--amber);transform:scale(1.3)}.rail a.on span,.rail a:hover span,.rail a:focus-visible span{opacity:1;transform:none}
+@media (max-width:768px){.rail,.ro{display:none}.stage{min-height:30vh}}
+@media (prefers-reduced-motion:reduce){.ln>span{animation:none;transform:none}.cue i{animation:none}}
+.rm{position:fixed;inset:0;z-index:-1;pointer-events:none;display:none;overflow:hidden;background:#050b1a}.rm.on{display:block}
+.rm .bg{position:absolute;inset:-6%;width:112%;height:112%;object-fit:cover;display:none;will-change:transform,opacity}
+.rm .pl{position:absolute;left:14%;top:14%;width:72%;max-width:1100px;display:none;will-change:transform}
+.real #gl{display:none}.rm.air{background:transparent}.rm .bg{object-position:50% var(--fy,50%)}.tint{position:absolute;inset:0;background:#1a1f27;opacity:0;mix-blend-mode:multiply}.hsw{position:absolute;inset:-6%;width:112%;height:112%;opacity:0;will-change:transform,opacity}.hs2{position:absolute;left:38%;top:56%;width:9%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(255,200,110,.95),rgba(255,140,20,.45) 40%,transparent 70%);mix-blend-mode:screen;animation:hp 1.2s ease-in-out infinite}@keyframes hp{50%{transform:translate(-50%,-50%) scale(1.35)}}@media (prefers-reduced-motion:reduce){.hs2{animation:none}}
+.dock{position:fixed;right:16px;bottom:56px;z-index:35;display:flex;flex-direction:column;align-items:flex-end;gap:8px}.dock .pan{display:none;width:min(330px,86vw)}.dock.open .pan{display:block}.dock label{display:block;font:600 .8rem var(--mono);margin:12px 0 4px}
+@media (max-width:768px){.dock{bottom:48px}}
+.fx{position:absolute;inset:0;pointer-events:none;opacity:0;will-change:transform,opacity}
+#hz1{background:radial-gradient(ellipse 55% 30% at 25% 62%,rgba(255,255,255,.5),transparent 70%),radial-gradient(ellipse 45% 25% at 78% 48%,rgba(240,245,255,.4),transparent 70%)}
+#hz2{background:radial-gradient(ellipse 70% 22% at 60% 72%,rgba(255,255,255,.55),transparent 70%),radial-gradient(ellipse 40% 18% at 12% 40%,rgba(235,240,250,.45),transparent 70%)}
+#gr{inset:auto 0 0 0;height:26%;background:repeating-linear-gradient(100deg,transparent 0 6px,rgba(20,36,12,.35) 6px 8px),linear-gradient(0deg,#1d3412,#2f4c1d 45%,transparent)}
+#tint{background:#1a1f27;mix-blend-mode:multiply}#desat{background:#777;mix-blend-mode:saturation}
+#hsp{position:absolute;left:0;top:0;will-change:transform}.hs2{left:-50px;top:-50px;width:100px;transform:none}@keyframes hp{50%{transform:scale(1.35)}}
+#cap{position:fixed;inset:0;z-index:50;cursor:crosshair;background:rgba(237,237,237,0.042)}#mo{width:100%;font:.75rem var(--mono);margin-top:8px}
+/* perf: no backdrop blur and no blend modes on scroll-heavy layers (measured: these caused most >50ms frames) */
+*{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}:root{--glass:rgba(14,15,17,.82)}
+#tint{background:#1a1f27;mix-blend-mode:normal}#desat{display:none}
+/* pending rows: readable (WCAG AA) instead of faded to 35% */
+.row:not(.on){opacity:1!important;border-style:dashed;border-color:rgba(237,237,237,.28);color:var(--muted)}
+.row:not(.on) .st{visibility:hidden}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="gl" aria-hidden="true"></canvas><div class="rm" id="rm" aria-hidden="true"><video class="bg" id="vA" muted loop playsinline preload="auto"></video><img class="bg" id="iA" alt=""><img class="bg" id="pT" alt=""><video class="bg" id="vT" muted playsinline preload="auto"></video><video class="bg" id="vB" muted loop playsinline></video><img class="bg" id="iB" alt=""><div class="hsw" id="hsw"><div id="hsp"><i class="hs2" id="hs2"></i></div></div><div class="fx" id="hz1"></div><div class="fx" id="hz2"></div><div class="fx" id="gr"></div><img class="pl" id="pl" alt=""><div class="fx" id="tint"></div><div class="fx" id="desat"></div></div><div class="vig2" aria-hidden="true"></div><div class="sky" aria-hidden="true"></div><div class="night" aria-hidden="true"></div><div class="bar" aria-hidden="true"></div>
+<nav><b>FAULT&nbsp;TO&nbsp;TICKET</b><span class="mono ro" id="ro"></span><span class="navbtns"><a class="btn" href="/console/learn">Guide</a><a class="btn" href="/console">Open console</a></span></nav>
+
+<div class="rail" role="navigation" aria-label="Story chapters"><a href="#s1"><span>Overview</span></a><a href="#s2"><span>Telemetry</span></a><a href="#s3"><span>Twin</span></a><a href="#s4"><span>Compliance</span></a><a href="#s5"><span>Logistics</span></a><a href="#s6"><span>Verify</span></a><a href="#s7"><span>Sign-off</span></a><a href="#s8"><span>Impact</span></a><a href="#sim"><span>Simulate</span></a><a href="#cta"><span>Console</span></a></div>
+<main id="main">
+<section class="hero" id="s1" aria-labelledby="t1">
+ <div class="wrap copy">
+  <h1 id="t1"><span class="ln"><span>From a wing fault</span></span><span class="ln"><span>to a signed ticket</span></span></h1>
+  <div class="glass"><p>An AI pipeline spots a fatigue anomaly, checks it against the manual, drafts the repair package and stops. A licensed engineer signs it.</p></div>
+  <p class="cue"><i></i>Scroll to fly</p>
+ </div>
+</section>
+
+<section class="track" id="s2" aria-labelledby="t2"><div class="stick"><div class="wrap grid">
+ <div><p class="tag">Hot path &middot; anomaly detector</p><h2 id="t2">Every sensor streams. One goes amber.</h2>
+  <p class="lead">Strain, vibration and temperature arrive over a live feed. The detector flags the left wing spar when its strain drifts outside the learned band.</p>
+  <ul class="sens glass" id="sens"><li data-k="pitot"><span>Pitot probe</span><b>0</b></li><li data-k="eng"><span>Engine 1 vibration</span><b>0</b></li><li data-k="spar" class="spar"><span>Left wing spar strain</span><b>0</b></li><li data-k="tail"><span>Tail accelerometer</span><b>0</b></li></ul>
+  <div class="spark"><svg viewBox="0 0 300 56" preserveAspectRatio="none" role="img" aria-label="Recent left wing spar strain"><line id="sparkbase" x1="0" x2="300" y1="40" y2="40"/><polyline id="sparkline" points=""/></svg>
+  <div class="sparkrow"><span class="mono" id="sparktext">spar strain, recent readings</span><button class="btn" id="demofault" type="button">Show a fault</button></div></div></div>
+ <div class="stage" role="img" aria-label="3D aircraft. The left wing spar sensor glows amber when the fault is flagged."></div></div></div></section>
+
+<section class="track" id="s3" aria-labelledby="t3"><div class="stick"><div class="wrap grid">
+ <div><p class="tag">Physics-informed twin &middot; remaining useful life</p><h2 id="t3">The twin projects the crack forward.</h2>
+  <p class="lead">A fatigue model runs thousands of scenarios. The median path and the pessimistic 5th-percentile band show when the spar crosses its limit.</p>
+  <p class="rul" id="rul" aria-live="off">&ndash;</p><p class="tag">flight hours remaining (p50)</p></div>
+ <div class="glass" id="cwrap"><svg class="chart" viewBox="0 0 600 300" role="img" aria-label="Fatigue crack growth curve with median, 5th percentile band and threshold">
+  <defs><clipPath id="clip"><rect id="clipr" x="0" y="0" width="0" height="300"/></clipPath></defs>
+  <g stroke="rgba(237,237,237,0.15)" fill="none"><path d="M40 20V260H580"/></g>
+  <line x1="40" x2="580" y1="90" y2="90" stroke="#ef6a6e" stroke-dasharray="6 5"/><text x="46" y="82" style="fill:#f49a9d">threshold</text>
+  <g clip-path="url(#clip)"><path d="M40 250C200 245 340 220 440 150S540 60 570 40L500 40C480 60 480 85 390 150C300 215 180 244 40 250Z" fill="rgba(242,169,59,.24)"/>
+  <path d="M40 250C200 245 340 220 440 150S540 60 570 40" fill="none" stroke="#e4e4e7" stroke-width="3"/></g>
+  <text x="44" y="278">now</text><text x="500" y="278">flight hours</text><text x="440" y="190">p50</text><text x="360" y="112">p05 band</text></svg>
+  <div class="key"><span>white line: median</span><span>amber band: p05 to p50</span><span>red: limit</span></div></div>
+</div></div></section>
+
+<section class="track" id="s4" aria-labelledby="t4"><div class="stick"><div class="wrap grid">
+ <div><p class="tag">Agentic RAG</p><h2 id="t4">Each task locks to a clause in the manual.</h2>
+  <p class="lead">The agent reads maintenance manual pages and attaches a citation to every task it proposes. No citation, no task.</p></div>
+ <div class="rows" id="r4">
+  <div class="row" data-at=".15"><div>Inspect spar fitting<br><small>task 1</small></div><span class="cite">MM 57-10-04 &para;3</span></div>
+  <div class="row" data-at=".35"><div>Eddy-current scan, lower cap<br><small>task 2</small></div><span class="cite">SRM 57-11-02</span></div>
+  <div class="row" data-at=".55"><div>Torque check, fastener row B<br><small>task 3</small></div><span class="cite">MM 57-10-09 &para;1</span></div>
+  <div class="row" data-at=".75"><div>Return-to-service test<br><small>task 4</small></div><span class="cite">MM 05-51-00</span></div>
+  <small class="mono" style="color:var(--muted)">Illustrative citations</small></div>
+</div></div></section>
+
+<section class="track" id="s5" aria-labelledby="t5"><div class="stick"><div class="wrap grid">
+ <div><p class="tag">MRO agent &middot; ERP</p><h2 id="t5">Parts, tooling and a hangar slot, assembled.</h2>
+  <p class="lead">The agent checks stock, tooling and bay availability, then packages everything as a work order. It stays a draft.</p><p style="margin-top:20px"><span class="draft" id="draft">DRAFT</span></p></div>
+ <div class="rows" id="r5">
+  <div class="row" data-at=".1"><div>Part: spar fitting<br><small>2 in stock, Bengaluru</small></div><b class="mono">AVAILABLE</b></div>
+  <div class="row" data-at=".3"><div>Tooling: eddy-current probe<br><small>calibrated, bay 3</small></div><b class="mono">AVAILABLE</b></div>
+  <div class="row" data-at=".5"><div>Hangar slot<br><small>tonight 22:00, 6 hours</small></div><b class="mono">HELD</b></div>
+  <div class="row" data-at=".7"><div>Crew: B1 engineer + 1 tech<br><small>shift 2</small></div><b class="mono">PROPOSED</b></div></div>
+</div></div></section>
+
+<section class="track" id="s6" aria-labelledby="t6"><div class="stick"><div class="wrap grid">
+ <div><p class="tag">Hallucination verifier</p><h2 id="t6">Every claim is checked against a source.</h2>
+  <p class="lead">A separate verifier compares each statement in the proposal with the retrieved text. Claims it cannot support are removed.</p>
+  <p class="score" id="score">0.00</p><p class="tag">grounding score</p></div>
+ <div class="rows" id="r6">
+  <div class="row claim" data-at=".1"><span>Strain exceeded limit on 3 flights</span><span class="st">SUPPORTED</span></div>
+  <div class="row claim" data-at=".3"><span>Fastener row B needs torque check</span><span class="st">SUPPORTED</span></div>
+  <div class="row claim" data-at=".5" id="badclaim"><span>Part is covered by a 5-year warranty</span><span class="st">NO SOURCE</span></div>
+  <div class="row claim" data-at=".7"><span>Return-to-service test required</span><span class="st">SUPPORTED</span></div></div>
+</div></div></section>
+
+<section class="pad" id="s7" aria-labelledby="t7"><div class="wrap grid">
+ <div><p class="tag">Human in the loop &middot; ticket service</p><h2 id="t7">The engineer signs. The hash seals the proposal.</h2>
+  <p class="lead">Nothing is issued until a licensed person approves. Signing locks the exact content with a hash, so later changes are visible.</p></div>
+ <div class="glass hud"><svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="#e4e4e7" stroke-opacity=".6"><circle cx="60" cy="60" r="56"/><circle cx="60" cy="60" r="38"/><circle cx="60" cy="60" r="20"/><path d="M60 4V116M4 60H116"/></g><circle cx="60" cy="60" r="4" fill="#f2a93b"/></svg>
+  <div class="mono" style="font-size:.9rem">Work package WP-0417 <span class="badge">DRAFT</span></div>
+  <button class="btn pri" id="sign">Sign as engineer</button>
+  <div class="hash" id="hash" aria-live="polite">Not signed</div>
+  <div class="ticket" id="ticket"><b class="mono">TICKET PREVIEW</b><br>Inspect left wing spar, tonight 22:00, bay 3.<br><small class="mono" style="color:var(--amber)">Simulated for this demo. No real ticket is created.</small></div></div>
+</div></section>
+
+<section class="pad" id="s8" aria-labelledby="t8"><div class="wrap"><p class="tag">KPI module &middot; recorded demo figures</p><h2 id="t8">What it changes</h2>
+ <div class="kpis"><div class="kpi"><b data-n="38" data-u=" h">0</b>aircraft-on-ground hours avoided</div><div class="kpi"><b data-n="12400" data-u="">0</b>cost saved per flight hour (INR)</div><div class="kpi"><b data-n="4" data-u=" min">0</b>from fault to draft package</div></div></div></section>
+
+<section class="pad" id="sim" aria-labelledby="t10"><div class="wrap"><p class="tag">Fly it yourself <span class="badge">RECORDED DEMO</span></p><h2 id="t10">Inject a fault and watch the pipeline react.</h2>
+ <p class="lead">This preview plays fixtures. In the real build the button calls the fault-injection endpoint. It always ends at a draft.</p>
+ <ol class="steps" id="steps"><li>Anomaly flagged on left wing spar</li><li>Twin curve updated, RUL 412 h</li><li>4 tasks attached with citations</li><li>DRAFT work package formed</li><li>Verifier score 0.94, 1 claim removed</li></ol>
+ <button class="btn pri" id="inject">Inject fault</button></div></section>
+
+<section class="cta" id="cta"><div class="wrap"><h2>See it on the console</h2><p class="lead" style="margin:16px auto 24px">Live telemetry, proposals, review and the audit chain, on a calm screen.</p>
+ <a class="btn pri" href="/console">Open console</a><a class="btn" href="#sim">Run the simulation</a><p class="mono tag" id="note" style="margin-top:16px;color:var(--muted)"></p></div>
+<p class="credit">3D aircraft: <a href="https://sketchfab.com/3d-models/airbus-a320-d3b0dc06ae174031b87403144b15de61">&ldquo;Airbus A320&rdquo; by Blender Studio</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Modified: livery removed, simplified. Sky photographs: <a href="https://polyhaven.com/a/qwantani_sunset_puresky">Poly Haven</a>, CC0.</p></section>
+</main>
+
+<script id="media-manifest" type="application/json">{}</script>
+<div class="dock"><button class="btn" aria-expanded="false">Use real media</button><div class="pan glass"><p style="font-size:.85rem;color:var(--muted)">Pick files from your computer. They stay in your browser and are not uploaded.</p><label for="fA">Day sky (video or photo)</label><input id="fA" type="file" accept="video/*,image/*"><label for="fB">Night sky (video or photo)</label><input id="fB" type="file" accept="video/*,image/*"><label for="fP">Aircraft cutout (transparent PNG)</label><input id="fP" type="file" accept="image/png,image/webp"><p style="margin-top:12px"><button class="btn" id="rs">Reset</button></p></div></div>
+<div class="live" role="status" aria-label="Live telemetry strip"><span class="ok">RECORDED LOOP</span><span>strain <b id="l1">0</b> &micro;&epsilon;</span><span>vib <b id="l2">0</b> g</span><span class="l2">alt <b id="l3">0</b> ft</span><span class="l2">anomaly <b id="l4">0.12</b></span></div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const reduced=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const night=$(".night"),sky=$(".sky"),bar=$(".bar");
+let spar=0;
+const wob=(t,k)=>Math.sin(t/700*k)+Math.sin(t/330*k*1.7)*.4;
+const fn={
+ s2(p){spar=p;$("[data-k=spar]",$("#sens")).classList.toggle("hot",p>.45)},
+ s3(p){$("#clipr").setAttribute("width",600*cl(p/.85));$("#cwrap").style.transform="scale("+(.93+.07*cl(p*2))+")";$("#rul").textContent=p<.05?"–":Math.round(900-488*cl(p/.85))},
+ s4:rowsFn("#r4"),
+ s5(p){rowsFn("#r5")(p);$("#draft").classList.toggle("on",p>.85)},
+ s6(p){rowsFn("#r6")(p);const b=$("#badclaim");$$("#r6 .claim").forEach(r=>{if(r.classList.contains("on"))r.classList.add("ok")});
+  b.classList.toggle("ok",false);b.classList.toggle("bad",p>.5&&p<=.82);b.classList.toggle("gone",p>.82);
+  $("#score").textContent=(p<.1?0:p>.82?.94:.58+.2*cl((p-.1)/.5)).toFixed(2)}
+};
+function rowsFn(sel){return p=>$$(sel+" .row").forEach(r=>{const on=p>=parseFloat(r.dataset.at);r.classList.toggle("on",on);r.style.opacity=on?1:.35;r.style.transform=on?"none":"translateX(30px)"})}
+const tracks=$$(".track");
+function frame(){
+ const y=scrollY,vh=innerHeight,max=document.documentElement.scrollHeight-vh,pr=y/max;
+ const t=cl((pr-.1)/.25);night.style.opacity=t;sky.style.opacity=1-t*.9;bar.style.width=pr*100+"%";
+ tracks.forEach(s=>{const r=s.getBoundingClientRect();fn[s.id](cl(-r.top/(r.height-vh)))});
+}
+let tick=false;
+if(reduced){document.body.classList.add("static");tracks.forEach(s=>fn[s.id](1));$$(".layer[data-s]").forEach(l=>l.style.transform="none");night.style.opacity=.5}
+else{addEventListener("scroll",()=>{if(!tick){tick=true;requestAnimationFrame(()=>{frame();tick=false})}},{passive:true});addEventListener("resize",frame);frame()}
+/* world: raymarched airliner + cloud decks + sunset-to-night sky, driven by scroll */
+(()=>{const c=$("#gl"),g=c.getContext("webgl");if(!g)return;
+const fs=`precision highp float;
+uniform vec2 R,M;uniform float T,F,TOD,B,Hh,Q,O,NP;uniform vec3 CP,TG,SD,SC,ZN,MD,HZ,AM;
+float hs(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float nz(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1.,0.)),f.x),mix(hs(i+vec2(0.,1.)),hs(i+vec2(1.,1.)),f.x),f.y);}
+float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*nz(p);p=p*2.02+vec2(1.7,9.2);a*=.5;}return s;}
+float rdg(float x,float sd){float v=0.,a=.55,f=1.;for(int i=0;i<5;i++){v+=a*(1.-abs(2.*nz(vec2(x*f+sd,sd*.7))-1.));f*=2.1;a*=.48;}return v;}
+vec2 rot(vec2 v,float a){float c=cos(a),s=sin(a);return vec2(c*v.x+s*v.y,-s*v.x+c*v.y);}
+float smn(float a,float b,float k){float h=clamp(.5+.5*(b-a)/k,0.,1.);return mix(b,a,h)-k*h*(1.-h);}
+float sdc(vec3 p,vec3 a,vec3 b,float r){vec3 pa=p-a,ba=b-a;float h=clamp(dot(pa,ba)/dot(ba,ba),0.,1.);return length(pa-ba*h)-r;}
+float mp(vec3 p){p.xy=rot(p.xy,B);vec3 q=vec3(abs(p.x),p.y,p.z);
+ float fu=sdc(vec3(p.x,p.y*1.08,p.z),vec3(0.,0.,-2.3),vec3(0.,0.,2.2),.46)+.25*smoothstep(1.4,3.,p.z);
+ vec3 w=vec3(q.x-2.3,q.y-q.x*.05+.15,p.z+.2-q.x*.35);
+ float wg=max(max(abs(w.x)-2.,abs(w.y)-.035),abs(w.z)-(.8-.15*q.x));
+ float en=sdc(vec3(q.x-1.35,q.y+.34,p.z+.35),vec3(0.,0.,-.55),vec3(0.,0.,.55),.2);
+ float fn=max(max(abs(p.x)-.025,abs(p.y-.95)-.65),abs(p.z-2.2-p.y*.3)-.38);
+ vec3 h=vec3(q.x-.95,q.y-.25-q.x*.04,p.z-2.45-q.x*.4);
+ float st=max(max(abs(h.x)-.85,abs(h.y)-.025),abs(h.z)-(.32-.1*q.x));
+ float d=smn(fu,wg,.12);d=smn(d,fn,.08);d=smn(d,st,.06);return min(d,en);}
+vec3 nor(vec3 p){vec2 e=vec2(.002,0.);return normalize(vec3(mp(p+e.xyy)-mp(p-e.xyy),mp(p+e.yxy)-mp(p-e.yxy),mp(p+e.yyx)-mp(p-e.yyx)));}
+vec3 sky(vec3 rd){float t=clamp(rd.y*1.6+.05,0.,1.);vec3 c=mix(HZ,MD,smoothstep(0.,.45,t));c=mix(c,ZN,smoothstep(.3,1.,t));
+ float d=max(dot(rd,SD),0.);c+=SC*(.6*pow(d,6.)*(1.-TOD*.8)+.9*pow(d,60.)*(1.-TOD*.7));c+=mix(vec3(1.,.92,.75),vec3(.85,.92,1.),TOD)*smoothstep(.9993,.9996,d)*(2.5-1.2*TOD);
+ vec2 g=vec2(atan(rd.x,rd.z)*60.,rd.y*120.),id=floor(g);float sr=hs(id);
+ c+=vec3(.9,.95,1.)*step(.9965,sr)*smoothstep(.02,.4,rd.y)*smoothstep(.35,.9,TOD)*(.6+.4*sin(T*3.+sr*40.));return c;}
+vec3 mount(vec3 c,vec3 rd){float az=atan(rd.x,rd.z)*1.7,r=rdg(az,3.),hr=-.03+.07*r,dp=hr-rd.y;
+ float sl=rdg(az+.01,3.)-rdg(az-.01,3.),l=clamp(.5-sl*28.,0.,1.),sn=smoothstep(.5,.75,r)*(1.-smoothstep(0.,.025,dp));
+ float deep=smoothstep(0.,.016,dp);l=mix(l,.35,deep);sn*=1.-smoothstep(0.,.006,dp);vec3 col=mix(AM*.35,SC*.8+AM*.3,l);col=mix(col,SC*.9+AM*.8,sn);col=mix(col,HZ,.45);col=mix(col,mix(HZ,AM,.55),deep*.94);return mix(c,col,smoothstep(0.,.0012,dp));}
+vec3 deck(vec3 c,vec3 ro,vec3 rd,float y,float ks,float sp,float cov){if(abs(rd.y)<.002)return c;float dy=(y-ro.y)/rd.y;if(dy<0.)return c;
+ vec3 h=ro+rd*dy;vec2 p=vec2(h.x,h.z+F*sp)*ks;float d=fbm(p),m=smoothstep(cov,cov+.18,d);
+ float l=clamp((d-fbm(p+SD.xz*.07))*5.5+.5,0.,1.);vec3 cc=mix(AM*.7,SC*.7+AM*.9,l)+SC*pow(l,4.)*.25;
+ float fg=1.-exp(-dy*.022);return mix(c,mix(cc,HZ,fg),m*(1.-fg*.5));}
+vec3 glw(vec3 ro,vec3 rd,vec3 P,vec3 col,float k,float tm){if(NP>.5)return vec3(0.);P=vec3(rot(P.xy,-B),P.z);float t=dot(P-ro,rd);if(t<0.||t>tm)return vec3(0.);float d=length(ro+rd*t-P);return col*k*(.0017/(d*d+.0035)+.0006/(d*d+.00006));}
+void main(){vec3 ro=CP+vec3(M.x*.6,M.y*.35,0.);vec3 fw=normalize(TG-ro),rt=normalize(cross(fw,vec3(0.,1.,0.))),up=cross(rt,fw);
+ vec2 uv=(gl_FragCoord.xy-.5*R)/R.y;uv.x-=O;vec3 rd=normalize(fw*1.3+rt*uv.x+up*uv.y);
+ vec3 c=sky(rd);c=mount(c,rd);c=deck(c,ro,rd,-9.,.06,.7,.5);c=deck(c,ro,rd,-4.,.11,1.,.52);c=deck(c,ro,rd,16.,.05,.5,.62);
+ float tt=1e3,hit=0.;float b=dot(ro,rd),ds=b*b-(dot(ro,ro)-36.);
+ if(ds>0.&&NP<.5){float sq=sqrt(ds),t=max(0.,-b-sq);for(int i=0;i<60;i++){float d=mp(ro+rd*t);if(d<.0015){hit=1.;tt=t;break;}t+=d*.9;if(t>-b+sq)break;}}
+ vec3 amb=vec3(1.,.55,.08);
+ if(hit>.5){vec3 p=ro+rd*tt,n=nor(p),pm=vec3(rot(p.xy,B),p.z);
+  vec3 al=vec3(.86,.88,.9);
+  if(pm.y>.42&&abs(pm.x)<.1&&pm.z>1.6)al=vec3(.17,.2,.24);
+  if(length(vec2(abs(pm.x)-1.35,pm.y+.34))<.27&&abs(pm.z+.35)<.7)al=vec3(.42,.44,.48);
+  if(pm.y<-.2&&abs(pm.x)<.45)al=vec3(.6,.62,.66);
+  float win=step(abs(pm.y-.1),.04)*step(.36,abs(pm.x))*step(abs(pm.z+.2),2.)*step(fract(pm.z*4.),.5);
+  if(pm.z<-2.&&pm.y>.08&&pm.y<.22&&abs(pm.x)>.1)win=1.;
+  al=mix(al,vec3(.02,.03,.05),win);
+  float dif=max(dot(n,SD),0.);vec3 am=mix(AM*1.3+SC*.18,ZN*.9+AM*.4,n.y*.5+.5);
+  vec3 col=al*(SC*dif*1.4+am)+SC*pow(max(dot(reflect(rd,n),SD),0.),32.)*.6+HZ*pow(1.-max(dot(n,-rd),0.),3.)*.4;
+  col+=vec3(1.,.8,.5)*win*TOD*.9*step(pm.z,2.);
+  float dh=length(pm-vec3(-1.6,-.05,.36));col+=amb*Hh*(.6+.4*sin(T*6.))*pow(max(1.-dh/.55,0.),2.)*1.8;c=col;}
+ c+=glw(ro,rd,vec3(-4.3,.07,1.3),vec3(1.,.1,.1),1.,tt)+glw(ro,rd,vec3(4.3,.07,1.3),vec3(.1,1.,.2),1.,tt);
+ c+=glw(ro,rd,vec3(0.,1.62,2.7),vec3(1.),.8,tt)+glw(ro,rd,vec3(0.,-.46,.2),vec3(1.,.1,.1),step(fract(T*1.1),.12)*2.,tt);
+ c+=glw(ro,rd,vec3(-4.3,.07,1.3),vec3(1.),step(.93,fract(T*.9))*2.,tt)+glw(ro,rd,vec3(-1.6,-.05,.36),amb,Hh*(1.+sin(T*6.))*1.4,tt);
+ vec3 cy=vec3(.82,.9,.96)*Q*(.5+.5*sin(T*3.));c+=glw(ro,rd,vec3(0.,0.,-3.05),cy,.5,tt)+glw(ro,rd,vec3(-1.35,-.34,-.9),cy,.5,tt)+glw(ro,rd,vec3(0.,.2,2.5),cy,.5,tt);
+ c=c/(1.+c*.15);c=pow(c,vec3(.92))+(hs(gl_FragCoord.xy+T)-.5)*.035;gl_FragColor=vec4(c,1.);}`;
+const sh=(t,x)=>{const o=g.createShader(t);g.shaderSource(o,x);g.compileShader(o);return o},p=g.createProgram();
+g.attachShader(p,sh(g.VERTEX_SHADER,"attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}"));g.attachShader(p,sh(g.FRAGMENT_SHADER,fs));g.linkProgram(p);
+if(!g.getProgramParameter(p,g.LINK_STATUS)){c.style.background="linear-gradient(#1c2836,#a49d93,#dfba86)";return}
+g.useProgram(p);g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);
+const a=g.getAttribLocation(p,"p");g.enableVertexAttribArray(a);g.vertexAttribPointer(a,2,g.FLOAT,false,0,0);
+const U={};"R M T F TOD B Hh Q O NP CP TG SD SC ZN MD HZ AM".split(" ").forEach(k=>U[k]=g.getUniformLocation(p,k));
+const K=[[7.5,1.6,10,0,0,0,.30],[-5.5,3.8,4.2,-1.5,0,.6,.30],[-3.4,1,2,-2.3,0,.5,-.30],[7,2.5,6.5,0,0,0,-.30],[-6,1.8,7,0,0,0,-.30],[2,5,8,0,0,0,-.30],[-4,.6,8,0,0,0,-.30],[0,2,11,0,0,0,0],[7,1,7,0,0,0,.28],[0,.4,14,0,0,0,0]];
+const sm=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},mx=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
+const ids=["s1","s2","s3","s4","s5","s6","s7","s8","sim","cta"],rail=$$(".rail a");let anc=[];
+const calc=()=>anc=ids.map(i=>{const r=document.getElementById(i).getBoundingClientRect();return scrollY+r.top+r.height/2});calc();addEventListener("resize",calc);addEventListener("load",calc);
+const chAt=m=>{if(m<=anc[0])return 0;for(let i=0;i<anc.length-1;i++)if(m<anc[i+1])return i+(m-anc[i])/(anc[i+1]-anc[i]);return anc.length-1};
+let ch=0,M=[0,0],Ms=[0,0],hot=0,fr=0,vis=true;
+addEventListener("pointermove",e=>{M=[e.clientX/innerWidth*2-1,-(e.clientY/innerHeight*2-1)]});
+new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(document.body);
+const sc=innerWidth<768?.4:.62;
+function loop(ms){if(!reduced)requestAnimationFrame(loop);if(++fr%90==0)calc();
+ ch+=(chAt(scrollY+innerHeight/2)-ch)*(reduced?1:.07);Ms[0]+=(M[0]-Ms[0])*.05;Ms[1]+=(M[1]-Ms[1])*.05;hot+=((spar>.45?1:0)-hot)*.05;
+ const i=Math.min(8,Math.floor(ch)),f=sm(0,1,ch-i),P=mx(K[i],K[i+1],f),tod=sm(2.4,5.8,ch),T=ms/1000;
+ const w=innerWidth*sc|0,h=innerHeight*sc|0;if(c.width!=w||c.height!=h){c.width=w;c.height=h}
+ g.viewport(0,0,w,h);g.uniform2f(U.R,w,h);g.uniform2f(U.M,Ms[0],Ms[1]);
+ g.uniform1f(U.T,T);g.uniform1f(U.F,T*1.6+ch*22);g.uniform1f(U.TOD,tod);g.uniform1f(U.B,.1*Math.sin(T*.36)*(ch<2?1:.5));g.uniform1f(U.Hh,hot);g.uniform1f(U.Q,sm(.4,1,ch)*(1-sm(2.2,3,ch)));g.uniform1f(U.O,P[6]);g.uniform1f(U.NP,window.__noPlane?1:0);
+ g.uniform3f(U.CP,P[0],P[1]+Math.sin(T*.5)*.08,P[2]);g.uniform3f(U.TG,P[3],P[4],P[5]);
+ const e=.62-tod*.0,el=.05+tod*.55,l=Math.hypot(e,el,.75),v=(a,b)=>g.uniform3fv(U[a],mx(...b,tod));
+ g.uniform3f(U.SD,e/l,el/l,-.75/l);v("SC",[[1,.76,.52],[.15,.18,.23]]);v("ZN",[[.09,.16,.27],[.008,.011,.018]]);v("MD",[[.3,.4,.5],[.022,.029,.042]]);v("HZ",[[.86,.7,.52],[.052,.066,.086]]);v("AM",[[.29,.33,.39],[.028,.036,.052]]);
+ if((vis||reduced)&&!window.__real)g.drawArrays(g.TRIANGLES,0,3);
+ rail.forEach((r,k)=>r.classList.toggle("on",k==Math.round(ch)));window.__ch=ch;window.__P=P;window.__tod=tod;window.__M=Ms;window.__hot=hot;
+ if(fr%6==0)$("#ro").textContent="ALT "+Math.round(36000+Math.sin(ch)*900)+" FT   HDG "+(Math.round(270+ch*6)%360)}
+requestAnimationFrame(loop);if(reduced)addEventListener("scroll",()=>requestAnimationFrame(loop),{passive:true});
+})();
+/* real footage mode: runway idle loop -> scrubbed takeoff -> sky, one shared scroll value */
+(()=>{const CFG=window.REAL_CFG={hotspot:{enabled:false,intensity:1,pulse:1.2,path:[]},hero:{coastline:false,focusY:50}};
+let MAN={};try{MAN=JSON.parse($("#media-manifest").textContent||"{}")||{}}catch(e){}
+const dev=/[?&]dev\b/.test(location.search),sd=!!(navigator.connection&&navigator.connection.saveData),po=reduced||sd,small=innerWidth<800||sd;
+const vt=document.createElement("video"),mp4=!!vt.canPlayType('video/mp4; codecs="avc1.42E01E"'),wb=!!vt.canPlayType('video/webm; codecs="vp9"');
+const pick=m=>{const q=small?"720":"1080",a=m.mp4||{},w=m.webm||{};return mp4?(a[q]||a[720]):wb?(w[q]||w[720]):null};
+const rm=$("#rm"),dock=$(".dock"),vA=$("#vA"),iA=$("#iA"),vT=$("#vT"),pT=$("#pT"),vB=$("#vB"),iB=$("#iB"),pl=$("#pl"),tint=$("#tint"),desat=$("#desat"),hz1=$("#hz1"),hz2=$("#hz2"),gr=$("#gr"),hsw=$("#hsw"),hsp=$("#hsp"),hs2=$("#hs2"),hc=$(".hero .copy");
+const foot=!!(MAN.runway||MAN.takeoff);
+if((foot||MAN.day||MAN.night||MAN.aircraft)&&!dev)dock.style.display="none";
+$(".dock>button").onclick=e=>{dock.classList.toggle("open");e.target.setAttribute("aria-expanded",dock.classList.contains("open"))};
+const sky=()=>{rm.classList.add("on");document.body.classList.add("real");window.__real=1};
+const sm=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
+function img(i,v,ch){let k=0;i.decoding="async";i.onerror=()=>{if(++k<ch.length)i.src=ch[k]};i.src=ch[0];i.style.display="block";if(v)v.style.display="none"}
+function vid(v,i,m){if(po&&m.poster){img(i,v,[m.poster]);return}v.muted=true;v.loop=true;v.setAttribute("playsinline","");if(m.poster)v.poster=m.poster;
+ v.src=m.url||pick(m);if(m.url)v.addEventListener("loadeddata",()=>{try{const c=document.createElement("canvas");c.width=v.videoWidth;c.height=v.videoHeight;c.getContext("2d").drawImage(v,0,0);v.poster=c.toDataURL("image/webp",.8)}catch(e){}},{once:true});
+ v.preload="auto";i.style.display="none";v.style.display="block";if(!po){const p=v.play();p&&p.catch(()=>{})}}
+const put=(v,i,m)=>{(m.type=="video"||m.isVideo)&&(m.url||pick(m))?vid(v,i,m):img(i,v,m.url?[m.url]:m.poster?[m.poster]:[m.avif,m.webp,m.jpg].filter(Boolean));sky()};
+function plane(ch){let k=0;pl.onerror=()=>{if(++k<ch.length)pl.src=ch[k]};pl.src=ch[0];pl.style.display="block";rm.classList.add("on");if(!window.__real){rm.classList.add("air");window.__noPlane=1}}
+let tOK=false,tReady=false,cur=0,nl=0,nextTry=0;
+if(foot){sky();pT.style.opacity=0;vT.style.opacity=0;
+ if(MAN.runway){const m=MAN.runway;if(m.poster)img(iA,null,[m.poster]);if(!po){const s=pick(m);if(s){vA.muted=true;vA.loop=true;if(m.poster)vA.poster=m.poster;vA.src=s;vA.style.display="block"}}}
+ if(MAN.takeoff){const m=MAN.takeoff;if(m.poster)img(pT,null,[m.poster]);
+  if(!po){const s=pick(m);if(s){vT.muted=true;vT.preload="auto";if(m.poster)vT.poster=m.poster;vT.src=s;vT.style.display="block";
+   vT.addEventListener("loadedmetadata",()=>{tOK=true;vT.currentTime=.001});vT.addEventListener("seeked",()=>{tReady=true})}}}}
+else{if(MAN.day)put(vA,iA,MAN.day)}
+if(MAN.aircraft)plane([MAN.aircraft.webp,MAN.aircraft.png].filter(Boolean));
+const night=()=>{if(nl||!MAN.night)return;nl=1;put(vB,iB,MAN.night)};
+const fpick=(inp,v,i)=>$(inp).addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;nl=1;put(v,i,{url:URL.createObjectURL(f),isVideo:f.type.startsWith("video")})});
+fpick("#fA",vA,iA);fpick("#fB",vB,iB);$("#fP").addEventListener("change",e=>{const f=e.target.files[0];if(f)plane([URL.createObjectURL(f)])});$("#rs").onclick=()=>location.reload();
+/* shared scroll progress */
+const ids=["s1","s2","s3","s4","s5","s6","s7","s8","sim","cta"];let anc=[];
+const calc=()=>anc=ids.map(i=>{const r=document.getElementById(i).getBoundingClientRect();return scrollY+r.top+r.height/2});calc();addEventListener("resize",calc);addEventListener("load",calc);
+const chAt=m=>{if(m<=anc[0])return 0;for(let i=0;i<anc.length-1;i++)if(m<anc[i+1])return i+(m-anc[i])/(anc[i+1]-anc[i]);return anc.length-1};
+let chF=0,hf=0,fr=0,hsDur=0,Mx=[0,0];addEventListener("pointermove",e=>{Mx=[e.clientX/innerWidth*2-1,-(e.clientY/innerHeight*2-1)]});
+/* hotspot keyframes {t,x,y,size} interpolated by takeoff video time */
+function hsAt(t){const p=CFG.hotspot.path;if(!p.length)return null;if(t<=p[0].t)return p[0];for(let i=0;i<p.length-1;i++)if(t<p[i+1].t){const f=(t-p[i].t)/(p[i+1].t-p[i].t),a=p[i],b=p[i+1];return{x:a.x+(b.x-a.x)*f,y:a.y+(b.y-a.y)*f,size:a.size+(b.size-a.size)*f}}return p[p.length-1]}
+let lastTf="";
+function tick(){requestAnimationFrame(tick);if(!rm.classList.contains("on"))return;if(++fr%120==0)calc();
+ chF+=(chAt(scrollY+innerHeight/2)-chF)*(po?1:.1);
+ const ps=Math.min(1,Math.max(0,(chF-.8)/4.9)),g=sm(2/3,1,ps),xf=MAN.runway&&MAN.takeoff?sm(.5,1.3,chF):MAN.takeoff?1:0,sk=sm(1.2,2.6,chF),hasN=!!MAN.night||!!(vB.getAttribute("src")||iB.getAttribute("src")),hasD=!!(vA.getAttribute("src")||iA.getAttribute("src")||pT.getAttribute("src")||vT.getAttribute("src"));
+ if(MAN.night&&chF>3.5)night();
+ rm.style.setProperty("--fy",CFG.hero.focusY+"%");
+ const M=po?[0,0]:Mx,tf=po?"none":`translate3d(${-M[0]*10}px,${-ps*innerHeight*.055+M[1]*6}px,0) scale(${1+.12*ps})`;
+ if(tf!=lastTf){lastTf=tf;[vA,iA,pT,vT,vB,iB,hsw].forEach(e=>e.style.transform=tf)}
+ if(foot){
+  vA.style.opacity=iA.style.opacity=1-xf;pT.style.opacity=xf;vT.style.opacity=tReady?xf:0;
+  if(po&&MAN.takeoff&&MAN.takeoff.posterEnd&&chF>3&&!pT.dataset.e){pT.dataset.e=1;pT.src=MAN.takeoff.posterEnd}
+  if(!po&&MAN.runway&&vA.getAttribute("src")){if(xf>=.999&&!vA.paused)vA.pause();else if(xf<.999&&vA.paused&&performance.now()>nextTry){nextTry=performance.now()+1500;const p=vA.play();p&&p.catch(()=>{})}}
+  if(!po&&tOK){const d=vT.duration||MAN.takeoff.duration||1,tg=Math.min(d-.001,ps*d),fp=1/(MAN.takeoff.fps||30);cur+=(tg-cur)*.12;if(!vT.seeking&&Math.abs(cur-vT.currentTime)>fp)vT.currentTime=cur}}
+ else{const nt=hasN?g:0;vA.style.opacity=iA.style.opacity=1-nt;vB.style.opacity=iB.style.opacity=nt}
+ tint.style.opacity=!hasD?0:hasN?.3*g:.55*g;desat.style.opacity=!hasD||hasN?0:.5*g;
+ if(!po){hz1.style.opacity=.7*sk;hz2.style.opacity=.9*sk;hz1.style.transform=`translate3d(${-ps*80}px,${-ps*innerHeight*.1}px,0)`;hz2.style.transform=`translate3d(${ps*140}px,${-ps*innerHeight*.22}px,0)`;
+  gr.style.opacity=foot?1-sm(.8,2.2,chF):0;gr.style.transform=`translate3d(0,${chF*140}px,0)`;if(hc)hc.style.transform=`translate3d(0,${scrollY*.1}px,0)`;
+  pl.style.transform=`translate3d(${(window.__P?window.__P[6]:.3)*innerHeight*1.6-M[0]*24}px,${-chF*6-M[1]*14}px,0) rotate(${Math.sin(performance.now()/2800)*1.2-chF*.8}deg) scale(${window.__P?Math.min(1.25,Math.max(.55,11/Math.hypot(window.__P[0],window.__P[2]))):1})`}
+ hf+=((spar>.45?1:0)-hf)*.05;const H=CFG.hotspot,a=H.enabled&&MAN.takeoff?hsAt(vT.currentTime||0):null;
+ hsw.style.opacity=a?Math.min(1,hf*H.intensity):0;
+ if(a){const bw=innerWidth*1.12,bh=innerHeight*1.12,vw=vT.videoWidth||1920,vh=vT.videoHeight||1080,s=Math.max(bw/vw,bh/vh);
+  hsp.style.transform=`translate3d(${a.x/100*vw*s-(vw*s-bw)/2}px,${a.y/100*vh*s-(vh*s-bh)/2}px,0) scale(${a.size/100*vw*s/100})`;if(hsDur!=H.pulse){hsDur=H.pulse;hs2.style.animationDuration=H.pulse+"s"}}}
+tick();
+/* ?dev helper: click the wing at a few timestamps, paste the printed array into CFG.hotspot.path */
+if(dev&&MAN.takeoff){const pan=$(".dock .pan"),pts=[];dock.style.zIndex=60;
+ pan.insertAdjacentHTML("beforeend",'<p style="margin-top:12px"><button class="btn" id="mk">Mark wing</button></p><textarea id="mo" rows="4" readonly aria-label="Hotspot path"></textarea>');
+ const cap=document.createElement("div");cap.id="cap";cap.hidden=true;document.body.appendChild(cap);
+ $("#mk").onclick=()=>{cap.hidden=!cap.hidden;$("#mk").textContent=cap.hidden?"Mark wing":"Stop marking"};
+ cap.onclick=e=>{const r=vT.getBoundingClientRect(),vw=vT.videoWidth||1920,vh=vT.videoHeight||1080,s=Math.max(r.width/vw,r.height/vh);
+  pts.push({t:+vT.currentTime.toFixed(2),x:+(((e.clientX-r.left)+(vw*s-r.width)/2)/(vw*s)*100).toFixed(1),y:+(((e.clientY-r.top)+(vh*s-r.height)/2)/(vh*s)*100).toFixed(1),size:9});pts.sort((a,b)=>a.t-b.t);
+  const txt="path: "+JSON.stringify(pts);$("#mo").value=txt;console.log("CFG.hotspot."+txt)}}})();
+/* deterministic recorded loop */
+let n=0;
+/* data adapter: live feed from /ws/telemetry, falling back to the recorded loop. It only changes where numbers come from. */
+let live=null,liveAt=0,online=false,sP=spar,retry=2000;
+const isLive=()=>!!live&&performance.now()-liveAt<3000;
+/* "Show a fault": replays the trace of an isolated simulation (or a recorded one) in this chapter. Nothing is written. */
+let demo=null,history=[],lastSeen="";
+const demoNow=()=>demo&&demo.trace[demo.i];
+const s2=fn.s2;
+fn.s2=p=>{sP=p;s2(p);applySpar()};
+function applySpar(){const d=demoNow();if(!d&&!isLive())return;const f=d?d.flagged:!!live.flagged;spar=f?1:0;
+ $("[data-k=spar]",$("#sens")).classList.toggle("hot",f);$(".spark").classList.toggle("hot",f)}
+function spark(value,base,text){const key=text+value;if(key!==lastSeen){lastSeen=key;history.push(value);if(history.length>48)history.shift()}
+ const lo=Math.min(base*.97,...history),hi=Math.max(base*1.03,...history),y=v=>52-(v-lo)/(hi-lo)*48;
+ $("#sparkline").setAttribute("points",history.map((v,i)=>(i*300/47).toFixed(1)+","+y(v).toFixed(1)).join(" "));
+ $("#sparkbase").setAttribute("y1",y(base));$("#sparkbase").setAttribute("y2",y(base));$("#sparktext").textContent=text}
+function paint(){
+ const s=$("#sens"),set=(k,val)=>$("[data-k="+k+"] b",s).textContent=val,on=isLive();
+ const tag=$(".live>span"),alt=$("#l3").parentNode,vib=$("#l2").parentNode;
+ const rp=(228+wob(n,3)*2).toFixed(1)+" kt",rt=(.05+Math.abs(wob(n,5))*.03).toFixed(2)+" g";
+ const d=demoNow();
+ if(d){const pct=(d.strain/d.baseline-1)*100;tag.textContent=demo.label;
+  alt.childNodes[0].textContent="flight ";alt.childNodes[2].textContent=" simulation";vib.childNodes[2].textContent=" g";
+  set("pitot",rp+" · rec");set("eng",(.12+Math.abs(wob(n,2))*.08).toFixed(2)+" g · rec");set("spar",d.strain.toFixed(1)+" µε");set("tail",rt+" · rec");
+  $("#l1").textContent=d.strain.toFixed(0);$("#l2").textContent=(.12+Math.abs(wob(n,2))*.08).toFixed(2);$("#l3").textContent=d.flight;$("#l4").textContent=d.score.toFixed(2);
+  spark(d.strain,d.baseline,"flight "+d.flight+": "+(pct>=0?"+":"")+pct.toFixed(1)+" % vs normal"+(d.flagged?", flagged":""));return}
+ tag.textContent=on?"LIVE":"RECORDED LOOP";
+ alt.childNodes[0].textContent=on?"flight ":"alt ";alt.childNodes[2].textContent=on?" "+live.aircraft_id+(live.paused?" (paused)":""):" ft";
+ vib.childNodes[2].textContent=on?" ips":" g";
+ if(on){const v=live.sensors,num=(x,d)=>x==null?"–":x.toFixed(d);
+  if(v.spar_strain!=null)spark(v.spar_strain,live.spar_baseline||v.spar_strain,"flight "+live.flight+" "+live.aircraft_id+(live.flagged?": flagged":": normal"));
+  set("pitot",rp+" · rec");set("eng",num(v.eng1_vib,2)+" ips");set("spar",num(v.spar_strain,1)+" µε");set("tail",rt+" · rec");
+  $("#l1").textContent=num(v.spar_strain,0);$("#l2").textContent=num(v.eng1_vib,2);$("#l3").textContent=live.flight;$("#l4").textContent=live.anomaly_score.toFixed(2);return}
+ const sp=Math.round(820+wob(n,1)*30+spar*520),v=(.12+Math.abs(wob(n,2))*.08).toFixed(2);
+ set("pitot",rp);set("eng",v+" g");set("spar",sp+" µε");set("tail",rt);spark(sp,820,"spar strain, recorded loop");
+ $("#l1").textContent=sp;$("#l2").textContent=v;$("#l3").textContent=(34000+Math.round(wob(n,1)*60));$("#l4").textContent=(.12+spar*.8).toFixed(2)}
+function dropLive(){if(!live)return;live=null;if(!demo){spar=sP;s2(sP);$(".spark").classList.remove("hot")}paint()}
+function endDemo(){if(!demo)return;clearInterval(demo.timer);demo=null;history=[];spar=sP;s2(sP);$(".spark").classList.remove("hot");applySpar();paint();$("#demofault").textContent="Show a fault"}
+function recordedTrace(){return Array.from({length:34},(_,i)=>{const r=i<15?0:(i-14)*.012;return{flight:61+i,strain:250*(1+r+Math.sin(i*2.3)*.004),baseline:250,score:Math.min(1,r*5),flagged:r>.055}})}
+async function playFault(){const button=$("#demofault");if(demo)return endDemo();button.disabled=true;button.textContent="Preparing…";
+ let trace=null,label="SIMULATED FAULT";
+ if(online)try{const{run_id}=await(await fetch("/api/sim/inject-fault",{method:"POST"})).json();
+  for(let k=0;k<150&&!trace;k++){const run=await(await fetch("/api/sim/"+run_id)).json();const a=run.stages.find(x=>x.stage==="anomaly");if(a)trace=a.data.trace;else if(run.status!=="RUNNING")break;else await new Promise(r=>setTimeout(r,200))}}catch(e){}
+ if(!trace){trace=recordedTrace();label="RECORDED DEMO FAULT"}
+ button.disabled=false;button.textContent="Back to live";history=[];demo={trace,label,i:reduced?trace.length-1:0};
+ demo.timer=setInterval(()=>{if(demo.i<demo.trace.length-1){demo.i++;applySpar();paint()}},260);applySpar();paint()}
+$("#demofault").onclick=playFault;
+setInterval(()=>{n+=400;if(live&&!isLive())dropLive();paint()},400);
+const simBadge=$("#sim .badge"),simLead=$("#sim .lead"),recorded={badge:simBadge.textContent,lead:simLead.textContent};
+function setOnline(v){online=v;if($("#inject").disabled)return;
+ simBadge.textContent=v?"LIVE SIMULATION":recorded.badge;
+ showLead(v)}
+/* the live sentence is shorter than the recorded one and keeps its height, so chapter positions never move */
+function showLead(v){simLead.style.minHeight="";simLead.textContent=recorded.lead;if(!v)return;
+ simLead.style.minHeight=simLead.getBoundingClientRect().height+"px";simLead.textContent="Live run of the real pipeline, kept isolated. No ticket is written. It ends at a draft."}
+addEventListener("resize",()=>{if(!$("#inject").disabled)showLead(online)});
+/* probe the API before opening a socket, so a page served without a backend stays quiet and recorded */
+async function connect(){
+ const again=()=>{setOnline(false);dropLive();setTimeout(connect,retry);retry=Math.min(30000,retry*2)};
+ try{const r=await fetch("/api/health",{cache:"no-store"});if(!r.ok)throw 0;await r.json()}catch(e){return again()}
+ const ws=new WebSocket((location.protocol==="https:"?"wss://":"ws://")+location.host+"/ws/telemetry");
+ ws.onopen=()=>{retry=2000;setOnline(true)};
+ ws.onmessage=e=>{try{const m=JSON.parse(e.data);if(!m.sensors)return;live=m;liveAt=performance.now();applySpar();paint()}catch(x){}};
+ ws.onclose=again}
+if(location.protocol.startsWith("http"))connect();
+/* KPI count-up */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);
+ const el=e.target,end=+el.dataset.n,u=el.dataset.u,d=reduced?1:1400,t0=performance.now();
+ (function s(now){const k=cl((now-t0)/d);el.textContent=Math.round(end*(1-Math.pow(1-k,3))).toLocaleString("en-IN")+u;if(k<1)requestAnimationFrame(s)})(t0)}),{threshold:.6});
+$$(".kpi b").forEach(b=>io.observe(b));
+/* sign-off: real SHA-256 seal of the draft text */
+$("#sign").onclick=async()=>{
+ const txt="WP-0417|spar fitting|eddy-current|torque B|RTS test|"+new Date().toISOString().slice(0,10);
+ let h="unavailable";try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(txt));h=[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}catch(e){}
+ $("#hash").textContent="SEALED (simulated) sha256:"+h;$("#ticket").classList.add("on");$("#sign").textContent="Signed";$("#sign").disabled=true};
+/* simulation: live runs POST /api/sim/inject-fault and show each stage as it arrives; offline plays the recorded fixtures */
+const stepText=$$("#steps li").map(x=>x.textContent),wait=ms=>new Promise(r=>setTimeout(r,reduced?0:ms));
+const STAGE=["anomaly","twin","tasks","draft","verifier"];
+function toSignoff(){$("#inject").disabled=false;setOnline(online);$("#s7").scrollIntoView({behavior:reduced?"auto":"smooth"})}
+function recordedDemo(li){simBadge.textContent=recorded.badge;showLead(false);
+ li.forEach((x,i)=>{x.textContent=stepText[i];setTimeout(()=>{x.classList.add("on");if(i==li.length-1)setTimeout(toSignoff,900)},(reduced?0:i*900))})}
+async function liveSim(li){
+ const get=async(u,o)=>{const r=await fetch(u,o);if(!r.ok)throw new Error(u+" "+r.status);const j=await r.json();if(j.simulation!==true)throw new Error("not a simulation response");return j};
+ const {run_id}=await get("/api/sim/inject-fault",{method:"POST"});
+ li.forEach((x,i)=>x.textContent=["Detecting the anomaly","Updating the twin","Attaching cited tasks","Forming the DRAFT package","Checking citations"][i]+" …");
+ let shown=0;
+ for(let k=0;k<400;k++){const run=await get("/api/sim/"+run_id);
+  while(shown<run.stages.length){const st=run.stages[shown],i=STAGE.indexOf(st.stage);li[i].textContent=st.summary;li[i].classList.add("on");shown++;await wait(600)}
+  if(run.status==="DRAFT"){await wait(900);return toSignoff()}
+  if(run.status!=="RUNNING")throw new Error(run.error||run.status);
+  await new Promise(r=>setTimeout(r,300))}
+ throw new Error("simulation timed out")}
+$("#inject").onclick=()=>{const li=$$("#steps li");li.forEach(x=>x.classList.remove("on"));$("#inject").disabled=true;$("#note").textContent="";
+ if(!online)return recordedDemo(li);
+ liveSim(li).catch(e=>{li.forEach(x=>x.classList.remove("on"));recordedDemo(li);$("#note").textContent="Live simulation unavailable ("+e.message+"). Showing the recorded demo."})};
+})();
+</script>
+</body>
+</html>
