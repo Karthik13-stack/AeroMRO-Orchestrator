@@ -16,7 +16,7 @@ Sky: [Qwantani Sunset](https://polyhaven.com/a/qwantani_sunset_puresky) and [Qwa
 
 ## Demonstration video
 
-`docs/demo/AeroMRO-demo.mp4` was recorded from this app by `scripts/demo_video.py`. Narration is computer-generated with [Piper](https://github.com/OHF-Voice/piper1-gpl) voice `en_US-ljspeech-high`, trained on the public-domain [LJ Speech](https://keithito.com/LJ-Speech-Dataset/) dataset.
+`docs/demo/AeroMRO-demo.mp4` was recorded from this app by `scripts/demo_video.py`. Narration uses the [Piper](https://github.com/OHF-Voice/piper1-gpl) voice `en_US-ljspeech-high`, trained on the public-domain [LJ Speech](https://keithito.com/LJ-Speech-Dataset/) dataset.
 
 ## Design method credit
 

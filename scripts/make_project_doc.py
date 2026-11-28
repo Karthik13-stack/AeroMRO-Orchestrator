@@ -144,8 +144,7 @@ run.bat</pre>
     ["Sky photographs", "Qwantani Sunset and Moonrise (Pure Sky), Greg Zaal and Jarod Guest, Poly Haven, CC0"],
     ["Fonts", "Chakra Petch, Instrument Sans, JetBrains Mono; SIL Open Font License 1.1"],
     ["Interface clean-up method", "unslop by Damir Sokolovsky, CC BY 4.0"],
-    ["Video narration", "Computer-generated voice: Piper en_US-ljspeech-high, trained on the public-domain LJ Speech dataset"],
-    ["Development assistance", "Developed with the help of Claude Code (Anthropic)"]])}
+    ["Video narration", "Piper text-to-speech voice en_US-ljspeech-high, public-domain LJ Speech dataset"]])}
 </body></html>"""
 
 
